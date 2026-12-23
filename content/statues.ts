@@ -35,6 +35,7 @@ const entries: Entry[] = [
   {
     slug: "tara",
     name: "Tara",
+    price: "50000",
     deity: "Tara",
     finish: "Gold and brown",
     line: "One foot rests on a lotus, ready to rise and help.",

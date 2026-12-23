@@ -11,15 +11,13 @@
 }
 
 html {
-  /* The one left and right edge that every part of the page lines up with. */
-  --edge: max(24px, 3.5vw);
-  /*
-   * The one size every rem on the site is built from.
-   * Phones and tablets: 18 px, never less. Laptops: grows gently to about 21 px.
-   * Wider than about 1530 px: a fixed share of the width, like the statues. Without this, zooming
-   * out or a very large monitor shrinks the words while the statues keep their size.
-   */
-  font-size: max(clamp(1.125rem, 0.85rem + 0.5vw, 1.5rem), 1.3vw);
+  /* Fixed, so resizing the window never scales the page. Only the visitor's own zoom does that. */
+  font-size: 112.5%;
+  /* Reading text: 18 px on phones to 22 px on large screens. Spacing and buttons do not follow it. */
+  --text: clamp(1rem, 0.877rem + 0.35vw, 1.25rem);
+  /* The one left and right edge that every part of the page lines up with. Content stops growing at 1920 px. */
+  --edge: max(24px, 3.5vw, (100vw - 1786px) / 2);
+  --header: 5.25rem;
   background: var(--color-night);
   color-scheme: dark;
 }
@@ -28,6 +26,7 @@ body {
   background: var(--color-night);
   color: var(--color-cream);
   font-family: var(--font-sans);
+  font-size: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -77,14 +76,14 @@ body {
 
 .statue__name {
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-size: clamp(2.5rem, 1.3rem + 2.8vw, 4.25rem);
   line-height: 1.1;
 }
 
 .statue__line {
   margin-top: 1.5rem;
   color: rgb(253 248 243 / 0.86);
-  font-size: 1.1875rem;
+  font-size: calc(var(--text) * 1.1875);
   line-height: 1.5;
   text-wrap: balance;
 }
@@ -99,7 +98,7 @@ body {
   display: inline-block;
   padding-block: 0.6rem;
   color: var(--color-gold);
-  font-size: 1.125rem;
+  font-size: calc(var(--text) * 1.125);
 }
 
 .statue__link::after,
@@ -125,7 +124,7 @@ body {
 
 @media (min-width: 640px) and (orientation: landscape) {
   .statue {
-    --fig-h: min(46vw, 40vw / var(--ratio), 76svh, var(--h) * 1px);
+    --fig-h: min(46vw, 40vw / var(--ratio), 76svh, 46rem, var(--h) * 1px);
     --floor: calc((100svh - var(--fig-h)) / 2 - 2svh);
     display: block;
     height: 100svh;
@@ -175,12 +174,12 @@ main:focus {
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-size: clamp(2rem, 1.35rem + 1.7vw, 3.25rem);
   line-height: 1.12;
 }
 
 .title--page {
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  font-size: clamp(2.75rem, 1.6rem + 3.4vw, 5rem);
 }
 
 .button {
@@ -192,7 +191,7 @@ main:focus {
   border: 1px solid var(--color-gold);
   background: var(--color-gold);
   color: var(--color-night);
-  font-size: 1.125rem;
+  font-size: calc(var(--text) * 1.125);
   font-weight: 500;
   text-align: center;
   transition: background-color 0.4s, color 0.4s, border-color 0.4s;
@@ -209,7 +208,7 @@ button {
 
 .empty {
   max-width: 34rem;
-  font-size: 1.1875rem;
+  font-size: calc(var(--text) * 1.1875);
   line-height: 1.6;
 }
 
@@ -248,7 +247,7 @@ button {
   display: flex;
   align-items: center;
   gap: 2.5rem;
-  height: 5.25rem;
+  height: var(--header);
   padding-inline: var(--edge);
   transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), background-color 0.4s;
 }
@@ -277,6 +276,18 @@ button {
 .header__name {
   width: auto;
   height: 2.6rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    --header: 5.75rem;
+  }
+  .header__emblem {
+    height: 4.8rem;
+  }
+  .header__name {
+    height: 2.95rem;
+  }
 }
 
 @media (max-width: 767px) {
@@ -335,7 +346,7 @@ button {
   position: relative;
   display: grid;
   align-content: start;
-  padding-top: 5.25rem;
+  padding-top: var(--header);
   overflow: hidden;
 }
 
@@ -369,13 +380,13 @@ button {
 .hero__text {
   position: relative;
   padding: 0.75rem var(--edge) 2.5rem;
-  font-size: 1.125rem;
+  font-size: calc(var(--text) * 1.125);
   line-height: 1.5;
 }
 
 .hero__text h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 6.4vw, 4rem);
+  font-size: clamp(2rem, 1.1rem + 3.8vw, 3.25rem);
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -386,8 +397,8 @@ button {
 
 @media (min-width: 640px) and (orientation: landscape) {
   .hero {
-    --film-w: min(86vw, (100svh - 5.25rem) * 16 / 9);
-    height: min(100svh, 6.75rem + var(--film-w) * 9 / 16);
+    --film-w: min(86vw, (100svh - var(--header)) * 16 / 9, 92rem);
+    height: min(100svh, var(--header) + 1.5rem + var(--film-w) * 9 / 16);
     min-height: 26rem;
   }
   /* The whole film always fits, so no crown or base is cut by the screen. */
@@ -403,11 +414,19 @@ button {
     position: absolute;
     left: var(--edge);
     bottom: calc(1.5rem + 4svh);
-    width: 37vw;
+    width: min(37vw, 36rem);
     padding: 0;
   }
   .hero__text h1 {
-    font-size: clamp(min(4vw, 2.4rem), 3.6vw, 4.25rem);
+    font-size: clamp(1.75rem, 0.9rem + 2.45vw, 3.75rem);
+  }
+}
+
+/* Wider than the content: the film stays beside the words and fades out at its right edge. */
+@media (min-width: 1921px) {
+  .hero__film {
+    margin-right: calc((100vw - 1920px) / 2);
+    mask-image: linear-gradient(transparent, #000 5%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent);
   }
 }
 
@@ -503,7 +522,7 @@ button {
 
 .card__name {
   font-family: var(--font-serif);
-  font-size: 1.3125rem;
+  font-size: calc(var(--text) * 1.3125);
   line-height: 1.2;
 }
 
@@ -554,7 +573,7 @@ button {
   border: 1px solid rgb(217 165 68 / 0.5);
   background: var(--color-night);
   color: var(--color-cream);
-  font-size: 1rem;
+  font-size: calc(var(--text) * 1);
 }
 
 .filters p,
@@ -566,7 +585,7 @@ button {
 .buy__price {
   margin-bottom: 1rem;
   color: var(--color-gold);
-  font-size: 1.1875rem;
+  font-size: calc(var(--text) * 1.1875);
 }
 
 html:has(dialog[open]) {
@@ -623,7 +642,7 @@ html:has(dialog[open]) {
 .sheet__text {
   max-width: 62ch;
   margin-top: 2.5rem;
-  font-size: 1.125rem;
+  font-size: calc(var(--text) * 1.125);
   line-height: 1.65;
 }
 
@@ -654,10 +673,10 @@ html:has(dialog[open]) {
     display: grid;
     align-content: end;
     align-self: start;
-    height: min(46vw, 74svh);
+    height: min(46vw, 74svh, 46rem);
   }
   .sheet__stage img {
-    max-height: min(46vw, 74svh);
+    max-height: min(46vw, 74svh, 46rem);
   }
 }
 
@@ -751,7 +770,7 @@ html:has(dialog[open]) {
   display: grid;
   gap: 2.5rem;
   padding: 2.5rem var(--edge) 5.5rem;
-  font-size: 1.0625rem;
+  font-size: calc(var(--text) * 1.0625);
   line-height: 1.8;
 }
 
@@ -884,7 +903,7 @@ html:has(dialog[open]) {
   max-width: 28rem;
   margin-block: 1rem 0.5rem;
   color: rgb(253 248 243 / 0.86);
-  font-size: 1.1875rem;
+  font-size: calc(var(--text) * 1.1875);
   line-height: 1.6;
 }
 
@@ -901,7 +920,7 @@ html:has(dialog[open]) {
 .study figcaption {
   max-width: 24rem;
   margin-top: 1rem;
-  font-size: 1.1875rem;
+  font-size: calc(var(--text) * 1.1875);
   line-height: 1.5;
 }
 
@@ -951,7 +970,7 @@ html:has(dialog[open]) {
 .lead {
   max-width: 40rem;
   margin-top: 1.5rem;
-  font-size: 1.25rem;
+  font-size: calc(var(--text) * 1.25);
   line-height: 1.6;
 }
 
