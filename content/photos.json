@@ -1,0 +1,221 @@
+{
+ "tara": [
+  {
+   "base": "/photos/tara-1",
+   "width": 1088,
+   "height": 1446,
+   "widths": [
+    640,
+    1080,
+    1088
+   ]
+  }
+ ],
+ "buddha": [
+  {
+   "base": "/photos/buddha-1",
+   "width": 1086,
+   "height": 1448,
+   "widths": [
+    640,
+    1080,
+    1086
+   ]
+  }
+ ],
+ "manjushree": [
+  {
+   "base": "/photos/manjushree-1",
+   "width": 1086,
+   "height": 1448,
+   "widths": [
+    640,
+    1080,
+    1086
+   ]
+  }
+ ],
+ "guru-rinpoche": [
+  {
+   "base": "/photos/guru-rinpoche-1",
+   "width": 1089,
+   "height": 1445,
+   "widths": [
+    640,
+    1080,
+    1089
+   ]
+  }
+ ],
+ "guru-rinpoche-staff": [
+  {
+   "base": "/photos/guru-rinpoche-staff-1",
+   "width": 1087,
+   "height": 1447,
+   "widths": [
+    640,
+    1080,
+    1087
+   ]
+  }
+ ],
+ "bajrapani": [
+  {
+   "base": "/photos/bajrapani-1",
+   "width": 1254,
+   "height": 1254,
+   "widths": [
+    640,
+    1080,
+    1254
+   ]
+  }
+ ],
+ "buddha-brown": [
+  {
+   "base": "/photos/buddha-brown-1",
+   "width": 1034,
+   "height": 1550,
+   "widths": [
+    640,
+    1034
+   ]
+  }
+ ],
+ "namgyalma": [
+  {
+   "base": "/photos/namgyalma-1",
+   "width": 1448,
+   "height": 1810,
+   "widths": [
+    640,
+    1080,
+    1448
+   ]
+  },
+  {
+   "base": "/photos/namgyalma-2",
+   "width": 1080,
+   "height": 1080,
+   "widths": [
+    640,
+    1080
+   ]
+  }
+ ],
+ "guru-rinpoche-double-lotus": [
+  {
+   "base": "/photos/guru-rinpoche-double-lotus-1",
+   "width": 1462,
+   "height": 2048,
+   "widths": [
+    640,
+    1080,
+    1462
+   ]
+  }
+ ],
+ "ganesh": [
+  {
+   "base": "/photos/ganesh-1",
+   "width": 1536,
+   "height": 2048,
+   "widths": [
+    640,
+    1080,
+    1536
+   ]
+  }
+ ],
+ "tara-gold": [
+  {
+   "base": "/photos/tara-gold-1",
+   "width": 1204,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1204
+   ]
+  },
+  {
+   "base": "/photos/tara-gold-2",
+   "width": 1536,
+   "height": 1536,
+   "widths": [
+    640,
+    1080,
+    1536
+   ]
+  },
+  {
+   "base": "/photos/tara-gold-3",
+   "width": 1200,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1200
+   ]
+  }
+ ],
+ "namgyalma-gold": [
+  {
+   "base": "/photos/namgyalma-gold-1",
+   "width": 1204,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1204
+   ]
+  }
+ ],
+ "guru-rinpoche-gold": [
+  {
+   "base": "/photos/guru-rinpoche-gold-1",
+   "width": 915,
+   "height": 1412,
+   "widths": [
+    640,
+    915
+   ]
+  }
+ ],
+ "jambhala-painted": [
+  {
+   "base": "/photos/jambhala-painted-1",
+   "width": 1204,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1204
+   ]
+  }
+ ],
+ "jambhala-gold": [
+  {
+   "base": "/photos/jambhala-gold-1",
+   "width": 1204,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1204
+   ]
+  }
+ ],
+ "chenrezig": [
+  {
+   "base": "/photos/chenrezig-1",
+   "width": 1204,
+   "height": 1600,
+   "widths": [
+    640,
+    1080,
+    1204
+   ]
+  }
+ ]
+}

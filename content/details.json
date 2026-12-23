@@ -1,0 +1,27 @@
+{
+ "petals": {
+  "base": "/details/petals",
+  "width": 1140,
+  "height": 500,
+  "widths": [
+   640,
+   1140
+  ]
+ },
+ "bowl": {
+  "base": "/details/bowl",
+  "width": 540,
+  "height": 540,
+  "widths": [
+   540
+  ]
+ },
+ "hand": {
+  "base": "/details/hand",
+  "width": 400,
+  "height": 460,
+  "widths": [
+   400
+  ]
+ }
+}

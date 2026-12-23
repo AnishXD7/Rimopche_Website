@@ -1,0 +1,150 @@
+{
+ "tara": {
+  "base": "/statues/tara",
+  "width": 844,
+  "height": 1277,
+  "widths": [
+   640,
+   844
+  ]
+ },
+ "buddha": {
+  "base": "/statues/buddha",
+  "width": 844,
+  "height": 1315,
+  "widths": [
+   640,
+   844
+  ]
+ },
+ "manjushree": {
+  "base": "/statues/manjushree",
+  "width": 810,
+  "height": 1193,
+  "widths": [
+   640,
+   810
+  ]
+ },
+ "guru-rinpoche": {
+  "base": "/statues/guru-rinpoche",
+  "width": 914,
+  "height": 1332,
+  "widths": [
+   640,
+   914
+  ]
+ },
+ "guru-rinpoche-staff": {
+  "base": "/statues/guru-rinpoche-staff",
+  "width": 774,
+  "height": 1206,
+  "widths": [
+   640,
+   774
+  ]
+ },
+ "bajrapani": {
+  "base": "/statues/bajrapani",
+  "width": 777,
+  "height": 1136,
+  "widths": [
+   640,
+   777
+  ]
+ },
+ "buddha-brown": {
+  "base": "/statues/buddha-brown",
+  "width": 988,
+  "height": 1399,
+  "widths": [
+   640,
+   988
+  ]
+ },
+ "namgyalma": {
+  "base": "/statues/namgyalma",
+  "width": 1407,
+  "height": 1646,
+  "widths": [
+   640,
+   1080,
+   1407
+  ]
+ },
+ "guru-rinpoche-double-lotus": {
+  "base": "/statues/guru-rinpoche-double-lotus",
+  "width": 1228,
+  "height": 2003,
+  "widths": [
+   640,
+   1080,
+   1228
+  ]
+ },
+ "ganesh": {
+  "base": "/statues/ganesh",
+  "width": 1418,
+  "height": 1936,
+  "widths": [
+   640,
+   1080,
+   1418
+  ]
+ },
+ "tara-gold": {
+  "base": "/statues/tara-gold",
+  "width": 978,
+  "height": 1512,
+  "widths": [
+   640,
+   978
+  ]
+ },
+ "namgyalma-gold": {
+  "base": "/statues/namgyalma-gold",
+  "width": 1174,
+  "height": 1557,
+  "widths": [
+   640,
+   1080,
+   1174
+  ]
+ },
+ "guru-rinpoche-gold": {
+  "base": "/statues/guru-rinpoche-gold",
+  "width": 821,
+  "height": 1257,
+  "widths": [
+   640,
+   821
+  ]
+ },
+ "jambhala-painted": {
+  "base": "/statues/jambhala-painted",
+  "width": 847,
+  "height": 1320,
+  "widths": [
+   640,
+   847
+  ]
+ },
+ "jambhala-gold": {
+  "base": "/statues/jambhala-gold",
+  "width": 807,
+  "height": 1270,
+  "widths": [
+   640,
+   807
+  ]
+ },
+ "chenrezig": {
+  "base": "/statues/chenrezig",
+  "width": 906,
+  "height": 1373,
+  "widths": [
+   640,
+   906
+  ]
+ }
+}
