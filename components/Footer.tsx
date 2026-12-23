@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { site } from "@/lib/site";
-import Lotus from "./Lotus";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div>
-        <Lotus className="footer__lotus" />
-        <p className="footer__name">{site.name}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="footer__logo" src="/logo/full.webp" width={802} height={630} alt={site.name} loading="lazy" />
         <p>{site.tagline}</p>
       </div>
       <address>
@@ -17,19 +15,9 @@ export default function Footer() {
         <p><a href={site.phone2.href}>{site.phone2.label}</a></p>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </address>
-      <nav aria-label="Footer">
-        <Link href="/collection/">Collection</Link>
-        <Link href="/craft/">Craft</Link>
-        <Link href="/story/">Our story</Link>
-        <Link href="/visit/">Visit the shop</Link>
-        <Link href="/order/">Order list</Link>
+      <nav aria-label="Social media">
         <a href={site.facebook}>Facebook</a>
         <a href={site.instagram}>Instagram</a>
-      </nav>
-      <nav aria-label="Shop information">
-        <Link href="/shipping/">Shipping and returns</Link>
-        <Link href="/privacy/">Privacy</Link>
-        <Link href="/terms/">Terms</Link>
       </nav>
     </footer>
   );

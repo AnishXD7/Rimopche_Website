@@ -22,7 +22,7 @@ export default function PhotoZoom({ photos, name }: { photos: Picture[]; name: s
                 dialog.current?.showModal();
               }}
             >
-              <StatuePicture picture={p} alt={`${name}, photo ${i + 1} of ${photos.length}`} sizes="(min-width: 900px) 45vw, 92vw" />
+              <StatuePicture picture={p} alt={`${name}, photo ${i + 1} of ${photos.length}`} sizes="(min-width: 640px) 32rem, 92vw" />
               <span className="photos__hint">Look closer</span>
             </button>
           </li>

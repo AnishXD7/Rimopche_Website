@@ -40,7 +40,7 @@ export default function CollectionGrid() {
         {active && <button type="button" className="link" onClick={() => setChosen(NONE)}>Clear filters</button>}
       </div>
       {shown.length ? (
-        <div className="grid">{shown.map((s, i) => <StatueCard key={s.slug} statue={s} priority={i < 2} />)}</div>
+        <div className="grid">{shown.map((s) => <StatueCard key={s.slug} statue={s} />)}</div>
       ) : (
         <p className="empty">No statue matches both filters. Clear one to see more.</p>
       )}

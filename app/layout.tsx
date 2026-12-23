@@ -10,7 +10,7 @@ import "./globals.css";
 const marcellus = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-marcellus" });
 const mukta = Mukta({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-mukta" });
 
-const description = `${site.tagline}. Metal statues from our shop in ${site.address}. Order on WhatsApp.`;
+const description = `${site.tagline} Metal statues from our shop in ${site.address}. Order on WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#120708" };
 
 // Shows the lotus loader once per visit, on the home page only. Runs before the first paint.
-const loaderScript = `try{if(location.pathname==="/"&&!sessionStorage.getItem("lotus-seen")&&matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.dataset.loader="1"}catch(e){}`;
+const loaderScript = `try{if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("lotus-seen")&&matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.dataset.loader="1"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,16 +31,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: loaderScript }} />
       </head>
-      <body>
+      <body id="top">
         <a className="skip" href="#content">Skip to content</a>
         <SmoothScroll />
         <Header />
         <main id="content" tabIndex={-1}>{children}</main>
         <Footer />
-        <WhatsAppButton />
-        <noscript>
-          <style>{`.statue [data-intro]{opacity:1!important}`}</style>
-        </noscript>
+        <aside aria-label="Chat">
+          <WhatsAppButton />
+        </aside>
       </body>
     </html>
   );

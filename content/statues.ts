@@ -198,7 +198,7 @@ export type Statue = Omit<Entry, "alt"> & { href: string; image: StatueImage; ph
 
 export const statues: Statue[] = entries.map(({ alt, ...entry }) => ({
   ...entry,
-  href: `/statues/${entry.slug}/`,
+  href: `/#statue-${entry.slug}`,
   image: { ...(cutouts as Record<string, Picture>)[entry.slug], alt },
   photos: (photos as Record<string, Picture[]>)[entry.slug],
 }));
@@ -207,21 +207,5 @@ export const findStatue = (slug: string) => statues.find((s) => s.slug === slug)
 
 export const priceOf = (s: Statue) => s.price ?? "Price on request";
 
-/** Same deity first, then the next ones in the collection. */
-export function relatedTo(statue: Statue, count = 3) {
-  const at = statues.indexOf(statue);
-  const others = [...statues.slice(at + 1), ...statues.slice(0, at)];
-  return [...others.filter((s) => s.deity === statue.deity), ...others.filter((s) => s.deity !== statue.deity)].slice(0, count);
-}
-
 /** The WhatsApp link on every statue. The page address shows which one is meant. */
 export const interestLink = (s: Statue) => whatsappLink(`Hello, I am interested in ${s.name}\n${site.url}${s.href}`);
-
-export function orderLink(items: { statue: Statue; count: number }[]) {
-  const lines = items.map(({ statue, count }, i) =>
-    [`${i + 1}. ${statue.name} (${statue.finish}) x ${count}`, `   ${priceOf(statue)}`, `   ${site.url}${statue.href}`].join("\n"),
-  );
-  return whatsappLink(
-    `Namaste, I would like to order from ${site.name}:\n\n${lines.join("\n\n")}\n\nPlease confirm the price, size and delivery.`,
-  );
-}

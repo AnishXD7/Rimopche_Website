@@ -1,4 +1,3 @@
-import type { Ref } from "react";
 import type { Picture } from "@/content/statues";
 
 type Props = {
@@ -6,18 +5,14 @@ type Props = {
   alt: string;
   sizes: string;
   priority?: boolean;
-  intro?: boolean;
-  imgRef?: Ref<HTMLImageElement>;
 };
 
-export default function StatuePicture({ picture, alt, sizes, priority, intro, imgRef }: Props) {
+export default function StatuePicture({ picture, alt, sizes, priority }: Props) {
   const set = (ext: string) => picture.widths.map((w) => `${picture.base}-${w}.${ext} ${w}w`).join(", ");
   return (
     <picture>
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <img
-        ref={imgRef}
-        data-intro={intro || undefined}
         src={`${picture.base}-${picture.width}.webp`}
         srcSet={set("webp")}
         sizes={sizes}

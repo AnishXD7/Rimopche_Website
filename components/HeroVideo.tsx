@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
@@ -148,9 +147,8 @@ export default function HeroVideo() {
       </div>
       <div className="hero__text">
         <h1>{site.tagline}</h1>
-        <p data-rise>Metal statues from {site.address}.</p>
         <div className="hero__actions" data-rise>
-          <Link className="button" href="/collection/">View the collection</Link>
+          <a className="button" href="#collection">View the collection</a>
         </div>
       </div>
     </section>

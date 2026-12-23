@@ -1,13 +1,8 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-import { findStatue, interestLink } from "@/content/statues";
 import { site, whatsappLink } from "@/lib/site";
 
-/** Chat button on every page. On a statue page the message already names that statue. */
+/** Chat button, always on screen. */
 export default function WhatsAppButton() {
-  const statue = findStatue(usePathname().split("/")[2] ?? "");
-  const href = statue ? interestLink(statue) : whatsappLink(`Namaste, I have a question for ${site.name}.`);
+  const href = whatsappLink(`Namaste, I have a question for ${site.name}.`);
   return (
     <a className="chat" href={href} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true">

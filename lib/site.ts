@@ -1,7 +1,7 @@
-/** Confirmed facts from WEBSITE-BRIEF.md, section 12. */
+/** Confirmed facts from WEBSITE-BRIEF.md, section 12. The tagline is the owner's newer wording. */
 export const site = {
   name: "Rimpoche Aruna Handicraft",
-  tagline: "Handcrafted Heritage For Modern Living",
+  tagline: "Crafted by hand, inspired by heritage, made to last forever.",
   url: "https://www.rimpochearunahandicraft.com.np",
   address: "Nagbahal, Lalitpur, Nepal",
   hours: "Sunday to Friday, 10:00 AM to 6:00 PM",

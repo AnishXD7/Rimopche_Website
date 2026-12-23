@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import CraftPreview from "@/components/CraftPreview";
+import CollectionGrid from "@/components/CollectionGrid";
 import DetailStudy from "@/components/DetailStudy";
 import HeroVideo from "@/components/HeroVideo";
-import OpeningLine from "@/components/OpeningLine";
-import StatueCard from "@/components/StatueCard";
+import StatueDialog from "@/components/StatueDialog";
 import ShrineWalk from "@/components/ShrineWalk";
-import VisitDetails from "@/components/VisitDetails";
-import { findStatue, statues } from "@/content/statues";
+import { findStatue } from "@/content/statues";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -40,20 +37,13 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(store) }} />
       <HeroVideo />
-      <OpeningLine />
       <ShrineWalk statues={FEATURED} />
-      <DetailStudy href={findStatue("guru-rinpoche-double-lotus")!.href} />
-      <CraftPreview />
-      <section className="wrap preview" aria-labelledby="preview-title">
-        <div className="preview__head">
-          <h2 id="preview-title" className="title">The collection</h2>
-          <Link className="link" href="/collection/">See all {statues.length} statues</Link>
-        </div>
-        <div className="grid">
-          {statues.filter((s) => !FEATURED.includes(s)).slice(0, 6).map((s) => <StatueCard key={s.slug} statue={s} />)}
-        </div>
+      <DetailStudy statue={findStatue("guru-rinpoche-double-lotus")!} />
+      <section id="collection" className="wrap preview" aria-labelledby="collection-title">
+        <h2 id="collection-title" className="title">The collection</h2>
+        <CollectionGrid />
       </section>
-      <VisitDetails />
+      <StatueDialog />
     </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import type { Statue } from "@/content/statues";
 import { MOTION_OK, useMedia, WIDE } from "@/lib/media";
 import { lightAt, type ShrineState } from "@/lib/shrine";
+import StatueLink from "./StatueLink";
 import StatuePicture from "./StatuePicture";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -125,7 +125,6 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
       style={{ "--count": statues.length, "--count-phone": PHONE_COUNT } as React.CSSProperties}
     >
       <div className="walk__stage">
-        <a className="walk__skip" href="#details">Skip the shrine walk</a>
         {motion && gl && near && (
           <div className="walk__canvas" aria-hidden="true">
             <ShrineCanvas key={count} state={state} phone={!wide} count={count} awake={awake} onReady={onReady} />
@@ -140,13 +139,13 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
           >
             <div className="statue__glow" aria-hidden="true" />
             <div className="statue__figure">
-              <StatuePicture picture={statue.image} alt={statue.image.alt} sizes={`${WIDE} 40vw, 84vw`} />
+              <StatuePicture picture={statue.image} alt={statue.image.alt} sizes={`${WIDE} 36vw, 76vw`} />
             </div>
             <div className="statue__text">
               <h2 id={`walk-${statue.slug}`} className="statue__name">{statue.name}</h2>
               <p className="statue__line">{statue.line}</p>
               <div className="statue__end">
-                <Link className="statue__link" href={statue.href}>See this statue</Link>
+                <StatueLink className="statue__link" statue={statue}>See this statue</StatueLink>
               </div>
             </div>
           </article>
