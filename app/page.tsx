@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import CollectionGrid from "@/components/CollectionGrid";
+import StatueCard from "@/components/StatueCard";
 import DetailStudy from "@/components/DetailStudy";
 import HeroVideo from "@/components/HeroVideo";
 import StatueDialog from "@/components/StatueDialog";
 import ShrineWalk from "@/components/ShrineWalk";
-import { findStatue } from "@/content/statues";
+import { findStatue, statues } from "@/content/statues";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** The shrine walk, in order. Phones show the first three. */
 const FEATURED = ["buddha", "tara", "manjushree", "guru-rinpoche", "bajrapani"].map((slug) => findStatue(slug)!);
+
+/** The product cards at the end of the page. */
+const MORE = ["tara-gold", "chenrezig", "namgyalma", "jambhala-gold"].map((slug) => findStatue(slug)!);
 
 const store = {
   "@context": "https://schema.org",
@@ -39,9 +42,12 @@ export default function Home() {
       <HeroVideo />
       <ShrineWalk statues={FEATURED} />
       <DetailStudy statue={findStatue("guru-rinpoche-double-lotus")!} />
-      <section id="collection" className="wrap preview" aria-labelledby="collection-title">
-        <h2 id="collection-title" className="title">The collection</h2>
-        <CollectionGrid />
+      <section className="wrap more" aria-labelledby="more-title">
+        <div className="more__head">
+          <h2 id="more-title" className="title">From the collection</h2>
+          <a className="link" href="/collection/">View all {statues.length} statues</a>
+        </div>
+        <div className="grid grid--row">{MORE.map((s) => <StatueCard key={s.slug} statue={s} />)}</div>
       </section>
       <StatueDialog />
     </>

@@ -148,7 +148,7 @@ export default function HeroVideo() {
       <div className="hero__text">
         <h1>{site.tagline}</h1>
         <div className="hero__actions" data-rise>
-          <a className="button" href="#collection">View the collection</a>
+          <a className="button" href="/collection/">View the collection</a>
         </div>
       </div>
     </section>

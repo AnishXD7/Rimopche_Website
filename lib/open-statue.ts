@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { findStatue, type Statue } from "@/content/statues";
 
-/** The address decides which statue is open: /#statue-tara. So links can be shared and the Back button closes it. */
+/** The address decides which statue is open, on any page with a StatueDialog: /collection/#statue-tara. So links can be shared and the Back button closes it. */
 const PREFIX = "#statue-";
 export const CHANGED = "statue-change";
 /** True when the visitor opened the statue here, so going back stays on this page. */
@@ -20,7 +20,7 @@ const write = (how: "pushState" | "replaceState", url: string) => History.protot
 export function openStatue(statue: Statue) {
   // Forget the last section link first, or closing would jump back to that section.
   if (location.hash && !location.hash.startsWith(PREFIX)) write("replaceState", location.pathname);
-  write("pushState", statue.href);
+  write("pushState", PREFIX + statue.slug);
   opened = true;
   announce();
 }

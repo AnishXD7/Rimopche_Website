@@ -1,4 +1,5 @@
-import { site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
+import StoreMap from "./StoreMap";
 
 export default function Footer() {
   return (
@@ -9,16 +10,26 @@ export default function Footer() {
         <p>{site.tagline}</p>
       </div>
       <address>
+        <p className="footer__title">Our store</p>
         <p>{site.address}</p>
-        <p>{site.hours}</p>
+        <p>{site.days}, {site.time}</p>
         <p><a href={site.phone.href}>{site.phone.label}</a></p>
         <p><a href={site.phone2.href}>{site.phone2.label}</a></p>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </address>
-      <nav aria-label="Social media">
-        <a href={site.facebook}>Facebook</a>
-        <a href={site.instagram}>Instagram</a>
-      </nav>
+      <div className="footer__links">
+        <nav aria-label="Footer">
+          <p className="footer__title">Pages</p>
+          {pages.map((page) => <a key={page.href} href={page.href}>{page.label}</a>)}
+        </nav>
+        <nav aria-label="Social media">
+          <p className="footer__title">Follow us</p>
+          <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
+          <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+        </nav>
+      </div>
+      <StoreMap className="footer__map" lazy />
+      <p className="footer__copy">© {new Date().getFullYear()} {site.name}</p>
     </footer>
   );
 }

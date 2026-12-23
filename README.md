@@ -1,6 +1,6 @@
 # Rimpoche Aruna Handicraft website
 
-A static website with one page. Every part is on the home page, and a statue opens over it. Orders are sent through WhatsApp. No payment, login or database.
+A static website with four pages: Home, Collection, Visit and Contact. The header and footer are the same on every page, and a statue opens over the page. Orders are sent through WhatsApp. No payment, login or database.
 
 ## Start the website on this computer
 
@@ -25,7 +25,7 @@ The hero film always plays. If the rest of the site does not move, turn on **Set
 Open `content/statues.ts`, find the statue, and add any of these lines inside its block:
 
 ```ts
-price: "NPR 00,000",
+price: "50000", // Shown as NPR 50,000
 material: "...",
 height: "...",
 size: "Medium", // Small, Medium or Large. Turns on the size filter
@@ -58,7 +58,12 @@ Put it in `assets/videos/statues/` with the statue short name, for example `tara
 ## Change the shrine walk or the close-ups
 
 - Statues in the walk: the `FEATURED` list in `app/page.tsx`. Phones show the first three.
+- Four product cards at the end of the home page: the `MORE` list in `app/page.tsx`.
 - Close-up pictures: `scripts/details.mjs`, then type `npm run details`
+
+## Change the address, hours, phone, email or map
+
+Open `lib/site.ts`. Each detail is written there once and used on every page. The map searches Google for the shop name and address, so it follows your own Google Maps listing.
 
 ## Build and upload
 
@@ -78,6 +83,7 @@ These are hidden on the site until you add them:
 
 Please also check:
 
+- **Email:** the site now shows Rimpochebikram@gmail.com everywhere. Before, it showed rimpochearunahandicraft@gmail.com. Please confirm which one customers should use.
 - **Bajrapani:** the picture on the site differs from the real photo (WhatsApp, 2.15.55 PM) in its flames and scarves. Please compare them.
 - **Photos:** a new, clear photo is needed for Jambhala on a tall throne, Ganesh with the leaf frame, and Tara wrapped in plastic (WhatsApp, 2.15.34 PM).
 - **Two short statue videos:** not used. They are small, and each one blends one statue into another.

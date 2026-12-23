@@ -169,7 +169,7 @@ main:focus {
 
 .page {
   min-height: 80svh;
-  padding-block: 9rem 6rem;
+  padding-block: calc(var(--header) + clamp(1.5rem, 3vw, 3rem)) 4.5rem;
 }
 
 .title {
@@ -250,6 +250,63 @@ button {
   height: var(--header);
   padding-inline: var(--edge);
   transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), background-color 0.4s;
+}
+
+.header__menu,
+.header__links a {
+  padding-block: 0.7rem;
+  transition: color 0.4s;
+}
+
+.header__menu:hover,
+.header__links a:hover,
+.header__links [aria-current] {
+  color: var(--color-gold);
+}
+
+.header__links [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
+}
+
+/* Phones: a panel under the header. */
+.header__links {
+  inset: var(--header) 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.5rem var(--edge) 1.5rem;
+  border: 0;
+  border-bottom: 1px solid rgb(217 165 68 / 0.6);
+  background: var(--color-night);
+  color: var(--color-cream);
+  font-size: calc(var(--text) * 1.3125);
+}
+
+.header__links::backdrop {
+  top: var(--header);
+  background: rgb(18 7 8 / 0.7);
+}
+
+.header__links:popover-open {
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .header__menu {
+    display: none;
+  }
+  .header__links {
+    position: static;
+    display: flex;
+    gap: clamp(1rem, 6vw - 1.75rem, 2.75rem);
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: calc(var(--text) * 1.0625);
+  }
 }
 
 .header[data-solid] {
@@ -451,10 +508,6 @@ button {
 }
 
 /* ---- Cards ---- */
-.preview {
-  padding-block: 3.5rem 2rem;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -542,11 +595,30 @@ button {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1000px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4rem 24px;
   }
+}
+
+/* Four cards: two rows of two on phones, one row on anything wider. */
+@media (min-width: 640px) {
+  .grid--row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.more {
+  padding-block: 3.5rem 2rem;
+}
+
+.more__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
 }
 
 /* ---- Collection filters ---- */
@@ -571,9 +643,10 @@ button {
   height: 3rem;
   padding-inline: 0.9rem;
   border: 1px solid rgb(217 165 68 / 0.5);
-  background: var(--color-night);
+  appearance: none;
+  background: var(--color-night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23d9a544' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.7rem;
   color: var(--color-cream);
-  font-size: calc(var(--text) * 1);
+  font-size: var(--text);
 }
 
 .filters p,
@@ -760,6 +833,101 @@ html:has(dialog[open]) {
   cursor: zoom-out;
 }
 
+/* ---- Visit and contact ---- */
+.map {
+  overflow: hidden;
+  background: var(--color-night);
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
+}
+
+.visit {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, rgb(58 14 20 / 0.75), rgb(58 14 20 / 0.2));
+}
+
+.visit__info {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2.25rem;
+  padding: clamp(1.75rem, 4.5vw, 4.5rem);
+}
+
+.visit__map {
+  height: 24rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.5rem;
+  font-size: calc(var(--text) * 1.1875);
+  line-height: 1.6;
+}
+
+.facts dt {
+  color: var(--color-gold);
+  font-size: var(--text);
+}
+
+.facts a {
+  overflow-wrap: anywhere;
+}
+
+.facts a:hover,
+.facts__more {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.contact {
+  display: grid;
+  align-content: center;
+  gap: 3.5rem;
+}
+
+.contact .button {
+  margin-top: 2rem;
+}
+
+@media (min-width: 900px) {
+  .visit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .visit__map {
+    height: 100%;
+    min-height: 34rem;
+  }
+  .contact {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px), (min-width: 1300px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+  .contact .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 2rem;
+  }
+}
+
+@media (min-width: 1300px) {
+  .contact {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
 /* ---- Footer ---- */
 .footer a:hover {
   text-decoration: underline;
@@ -769,7 +937,7 @@ html:has(dialog[open]) {
 .footer {
   display: grid;
   gap: 2.5rem;
-  padding: 2.5rem var(--edge) 5.5rem;
+  padding: 3.5rem var(--edge) 1.75rem;
   font-size: calc(var(--text) * 1.0625);
   line-height: 1.8;
 }
@@ -969,6 +1137,7 @@ html:has(dialog[open]) {
 
 .lead {
   max-width: 40rem;
+  text-wrap: balance;
   margin-top: 1.5rem;
   font-size: calc(var(--text) * 1.25);
   line-height: 1.6;
@@ -997,16 +1166,48 @@ html:has(dialog[open]) {
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1400px) {
   .footer {
-    padding-bottom: 2.5rem;
-    grid-template-columns: auto auto auto;
-    column-gap: 3.5rem;
+    grid-template-columns: auto auto auto auto;
+    column-gap: 2rem;
   }
 }
 
 .footer a {
   overflow-wrap: anywhere;
+}
+
+.footer__map {
+  height: 13rem;
+  border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: 1rem;
+}
+
+@media (min-width: 768px) {
+  .footer__map {
+    width: 18rem;
+    min-width: 100%;
+  }
+}
+
+.footer__title {
+  color: var(--color-gold);
+  font-size: var(--text);
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: start;
+  justify-content: start;
+  gap: 2.5rem;
+}
+
+.footer__copy {
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(253 248 243 / 0.14);
+  font-size: var(--text);
 }
 
 /* ---- WhatsApp chat button ---- */
@@ -1039,6 +1240,16 @@ html:has(dialog[open]) {
 
 .chat span {
   display: none;
+}
+
+@media (max-width: 639px) {
+  .chat {
+    min-width: 3rem;
+    height: 3rem;
+  }
+  .chat svg {
+    width: 1.6rem;
+  }
 }
 
 .chat:focus-visible {

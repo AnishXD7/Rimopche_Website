@@ -199,14 +199,16 @@ export type Statue = Omit<Entry, "alt"> & { href: string; image: StatueImage; ph
 
 export const statues: Statue[] = entries.map(({ alt, ...entry }) => ({
   ...entry,
-  href: `/#statue-${entry.slug}`,
+  href: `/collection/#statue-${entry.slug}`,
   image: { ...(cutouts as Record<string, Picture>)[entry.slug], alt },
   photos: (photos as Record<string, Picture[]>)[entry.slug],
 }));
 
 export const findStatue = (slug: string) => statues.find((s) => s.slug === slug);
 
-export const priceOf = (s: Statue) => s.price ?? "Price on request";
+/** A plain number such as "50000" is shown as "NPR 50,000". Any other wording is shown as it is written. */
+export const priceOf = (s: Statue) =>
+  s.price && /^\d+$/.test(s.price) ? `NPR ${Number(s.price).toLocaleString("en-US")}` : (s.price ?? "Price on request");
 
 /** The WhatsApp link on every statue. The page address shows which one is meant. */
 export const interestLink = (s: Statue) => whatsappLink(`Hello, I am interested in ${s.name}\n${site.url}${s.href}`);
