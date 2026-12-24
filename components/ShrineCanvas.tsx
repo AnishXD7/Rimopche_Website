@@ -22,8 +22,8 @@ const dustVertex = /* glsl */ `
     p.y += mod(uTime * 0.008 * (0.5 + aSeed) + aSeed * 7.0, 1.7) - 0.85;
     vec4 view = modelViewMatrix * vec4(p, 1.0);
     float far = -view.z;
-    vAlpha = smoothstep(0.35, 1.2, far) * (1.0 - smoothstep(4.0, 9.0, far)) * (0.35 + 0.65 * aSeed)
-           * (0.65 + 0.35 * sin(uTime * 0.6 + aSeed * 50.0));
+    vAlpha = smoothstep(0.35, 1.2, far) * (1.0 - smoothstep(4.0, 9.0, far)) * (0.55 + 0.45 * aSeed)
+           * (0.8 + 0.2 * sin(uTime * 0.6 + aSeed * 50.0));
     gl_PointSize = min(uSize * (0.5 + aSeed) / far, uSize * 1.6);
     gl_Position = projectionMatrix * view;
   }
@@ -32,8 +32,8 @@ const dustFragment = /* glsl */ `
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
-    float a = smoothstep(0.5, 0.0, d) * vAlpha * 0.95;
-    gl_FragColor = vec4(vec3(0.95, 0.72, 0.36) * a, a);
+    float a = smoothstep(0.5, 0.12, d) * vAlpha;
+    gl_FragColor = vec4(vec3(1.0, 0.88, 0.66) * a, a);
   }
 `;
 const glowVertex = /* glsl */ `
@@ -197,7 +197,7 @@ function Dust({ count, depth }: { count: number; depth: number }) {
   useFrame((_, delta) => {
     const u = material.current!.uniforms;
     u.uTime.value += Math.min(delta, 0.1);
-    u.uSize.value = size.height * gl.getPixelRatio() * 0.023;
+    u.uSize.value = size.height * gl.getPixelRatio() * 0.026;
   });
   return (
     <points frustumCulled={false} renderOrder={3}>

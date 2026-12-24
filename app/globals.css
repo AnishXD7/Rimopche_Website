@@ -1782,7 +1782,7 @@ html:has(dialog[open]) {
 
 /* ---- Shrine walk ---- */
 .walk {
-  height: calc((var(--count-phone) * 110 + 100) * 1svh);
+  height: calc((var(--count-phone) * 75 + 100) * 1svh);
 }
 
 .walk__stage {
@@ -1865,7 +1865,7 @@ html:has(dialog[open]) {
 
 @media (min-width: 640px) and (orientation: landscape) {
   .walk {
-    height: calc((var(--count) * 130 + 100) * 1svh);
+    height: calc((var(--count) * 85 + 100) * 1svh);
   }
   .walk__item:nth-of-type(n + 4) {
     display: block;

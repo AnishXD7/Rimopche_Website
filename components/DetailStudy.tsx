@@ -27,11 +27,11 @@ export default function DetailStudy({ statue }: { statue: Statue }) {
         gsap.utils.toArray<HTMLElement>(".study__part").forEach((part) => {
           const picture = part.querySelector(".study__picture");
           // The close-up drifts inside its frame while the page scrolls.
-          gsap.fromTo(part.querySelector("img"), { yPercent: -3.5, scale: 1.08 }, { yPercent: 3.5, scale: 1.08, ease: "none", scrollTrigger: { trigger: part, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+          gsap.fromTo(part.querySelector("img"), { yPercent: -3.5, scale: 1.08 }, { yPercent: 3.5, scale: 1.08, ease: "none", scrollTrigger: { trigger: part, start: "top bottom", end: "bottom top", scrub: 0.3 } });
           gsap.timeline({ scrollTrigger: { trigger: part, start: "top 78%", once: true } })
-            .from(picture, { clipPath: "inset(0% 50% 0% 50%)", duration: 1.6, ease: "sine.inOut" })
-            .from(part.querySelector("img"), { opacity: 0, duration: 1.6, ease: "sine.inOut" }, 0)
-            .from(part.querySelector("figcaption"), { opacity: 0, y: 20, duration: 1, ease: "power3.out" }, 0.8);
+            .from(picture, { clipPath: "inset(0% 50% 0% 50%)", duration: 1, ease: "sine.inOut" })
+            .from(part.querySelector("img"), { opacity: 0, duration: 1, ease: "sine.inOut" }, 0)
+            .from(part.querySelector("figcaption"), { opacity: 0, y: 20, duration: 0.65, ease: "power3.out" }, 0.45);
         });
       });
     },

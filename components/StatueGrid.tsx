@@ -34,8 +34,8 @@ export default function StatueGrid({ statues, className = "" }: { statues: Statu
           start: "top 90%",
           once: true,
           onEnter: (group) => {
-            gsap.to(lights(group), { opacity: 1, duration: 1.6, ease: "sine.inOut", stagger: 0.12, clearProps: "opacity" });
-            gsap.to(words(group), { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.03, delay: 0.35, clearProps: "opacity,transform" });
+            gsap.to(lights(group), { opacity: 1, duration: 1, ease: "sine.inOut", stagger: 0.08, clearProps: "opacity" });
+            gsap.to(words(group), { opacity: 1, y: 0, duration: 0.65, ease: "power3.out", stagger: 0.02, delay: 0.2, clearProps: "opacity,transform" });
           },
         });
         ScrollTrigger.refresh();

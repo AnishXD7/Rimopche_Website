@@ -90,7 +90,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
         progress: count,
         ease: "none",
         onUpdate: draw,
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3 },
       });
 
       const toX = gsap.quickTo(s, "x", { duration: 1, ease: "power3.out" });

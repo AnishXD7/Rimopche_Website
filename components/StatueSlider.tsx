@@ -180,7 +180,7 @@ export default function StatueSlider({ statues }: { statues: Statue[] }) {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         if (view.getBoundingClientRect().top < window.innerHeight) return;
-        gsap.from(items.slice(0, 6), { opacity: 0, duration: 1.4, ease: "sine.inOut", stagger: 0.12, clearProps: "opacity", scrollTrigger: { trigger: view, start: "top 85%", once: true } });
+        gsap.from(items.slice(0, 6), { opacity: 0, duration: 0.9, ease: "sine.inOut", stagger: 0.08, clearProps: "opacity", scrollTrigger: { trigger: view, start: "top 85%", once: true } });
       });
 
       return () => {
