@@ -1,6 +1,6 @@
 // Prepares the shop logo for the dark website. The original in assets/logo is only read.
 // Run with: npm run logo
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "assets/logo/Company-Logo.png";
