@@ -12,6 +12,7 @@
     "turn": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/turn.mjs",
     "photos": "node scripts/photos.mjs",
     "details": "node scripts/details.mjs",
+    "share": "node scripts/share.mjs",
     "logo": "node scripts/logo.mjs"
   },
   "dependencies": {

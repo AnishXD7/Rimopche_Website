@@ -11,10 +11,9 @@ const CLICKABLE = "a, button, select, label, summary";
 const WORDS = "p, h1, h2, h3, dt, dd";
 /** How far an element leans towards the mouse, as a share of the distance, and its limit in pixels. */
 const MAGNETS = [
-  [".header__links a", 0.22, 5],
-  [".button, .chat, .link, .statue__link", 0.2, 8],
+  // Not the WhatsApp buttons: they stay still, so they never slip from under the mouse and blink.
+  [".button, .link, .statue__link", 0.2, 8],
   [".facts__icon a, .sheet__bar button, .zoom__bar button", 0.15, 5],
-  [".card__chat", 0.08, 4],
 ] as const;
 const EASE = { duration: 0.7, ease: "power3.out" };
 
@@ -125,7 +124,7 @@ export default function Interactions() {
         show(true);
 
         if (magnet) {
-          // Measured each time: the header slides, and the chat button grows while the mouse is on it.
+          // Measured each time: the page may scroll under the mouse.
           const { el, pull, most } = magnet;
           const r = el.getBoundingClientRect();
           const near = gsap.utils.clamp(-most, most);

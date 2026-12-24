@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { findStatue, type Statue } from "@/content/statues";
 
-/** The address decides which statue is open, on any page with a StatueDialog: /collection/#statue-tara. So links can be shared and the Back button closes it. */
+/** The address decides which statue is open, on any page with a StatueDialog: /collection/#statue-tara. So the Back button closes it. Shared links use the statue's own page, /collection/tara/. */
 const PREFIX = "#statue-";
 export const CHANGED = "statue-change";
 /** True when the visitor opened the statue here, so going back stays on this page. */

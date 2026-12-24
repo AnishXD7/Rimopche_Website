@@ -182,9 +182,9 @@ export default function StatueSlider({ statues }: { statues: Statue[] }) {
         if (view.getBoundingClientRect().top < window.innerHeight) return;
         const first = items.slice(0, 6);
         const enter = gsap.timeline({ scrollTrigger: { trigger: view, start: "top 85%", once: true } });
-        enter.from(first, { opacity: 0, duration: 0.6, ease: "sine.inOut", stagger: 0.09, clearProps: "opacity" });
+        enter.from(first, { opacity: 0, duration: 0.25, ease: "sine.inOut", stagger: 0.06, clearProps: "opacity" });
         // The row itself moves the list items, so the stage inside each card travels instead.
-        if (context.conditions!.full) enter.from(first.map((item) => item.querySelector(".card__stage")), { x: 180, duration: 0.9, ease: "power3.out", stagger: 0.09, clearProps: "transform" }, 0);
+        if (context.conditions!.full) enter.from(first.map((item) => item.querySelector(".card__stage")), { x: 240, duration: 0.65, ease: "power3.out", stagger: 0.06, clearProps: "transform" }, 0);
       });
 
       return () => {

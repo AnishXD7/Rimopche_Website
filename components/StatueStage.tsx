@@ -15,7 +15,7 @@ const ShrineCanvas = dynamic(() => import("./ShrineCanvas"), { ssr: false });
 
 /**
  * The large statue in the product view. It rises from the dark, one band of light crosses the gold,
- * and it turns very slightly with the mouse. Same 3D relief as the shrine walk. Without 3D the photo stays.
+ * and it turns very slightly with the mouse. Without 3D the photo stays.
  */
 export default function StatueStage({ statue, open }: { statue: Statue; open: boolean }) {
   const root = useRef<HTMLDivElement>(null);
@@ -83,7 +83,7 @@ export default function StatueStage({ statue, open }: { statue: Statue; open: bo
   return (
     <div ref={root} className="sheet__stage">
       <div className="sheet__canvas" aria-hidden="true">
-        {live && gl && <ShrineCanvas state={state} phone={!wide} count={1} awake onReady={onReady} bare />}
+        {live && gl && <ShrineCanvas state={state} phone={!wide} onReady={onReady} />}
       </div>
       <StatuePicture picture={statue.image} alt={statue.image.alt} sizes="(min-width: 900px) 36vw, 70vw" priority />
     </div>

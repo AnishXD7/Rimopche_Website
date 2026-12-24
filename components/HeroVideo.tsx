@@ -136,7 +136,7 @@ export default function HeroVideo() {
   const poster = (set: string, type: string) => `/hero/${set}.${type}`;
 
   return (
-    <section ref={root} className="hero" data-film aria-label="Welcome">
+    <section ref={root} className="hero" aria-label="Welcome">
       <div className="loader" aria-hidden="true">
         <Lotus className="loader__lotus" filled />
         {/* eslint-disable-next-line @next/next/no-img-element */}

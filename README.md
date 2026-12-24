@@ -1,6 +1,6 @@
 # Rimpoche Aruna Handicraft website
 
-A static website with four pages: Home, Collection, Visit and Contact. The header and footer are the same on every page, and a statue opens over the page. Orders are sent through WhatsApp. No payment, login or database.
+A static website with four pages: Home, Collection, Visit and Contact. The header and footer are the same on every page, and a statue opens over the page. Each statue also has its own address, for example `/collection/tara/`. That is the link customers send you on WhatsApp, with the statue's picture. Orders are sent through WhatsApp. No payment, login or database.
 
 ## Start the website on this computer
 
@@ -18,7 +18,8 @@ The hero film always plays. If the rest of the site does not move, turn on **Set
 3. Open `scripts/photos.mjs` and do the same in the `PHOTOS` list. Use the same short name.
 4. Type `npm run cutout your-short-name`, then `npm run photos`
 5. Open `content/statues.ts`. Copy one statue block, use the same short name as `slug`, and change the words.
-6. Click the new statue in the collection and check the crown, fingers and base by eye.
+6. Type `npm run share`. It makes the picture shown when the link is shared.
+7. Click the new statue in the collection and check the crown, fingers and base by eye.
 
 ## Add a price, size or metal
 
@@ -56,10 +57,9 @@ It also makes the small browser tab icon from the figure in the logo (the `ICON`
 
 Put it in `assets/videos/statues/` with the statue short name, for example `tara.mp4`. Film one slow, full turn on a plain background. The site has no turning viewer yet, because no such video has been supplied. Ask your developer to add it when you have one.
 
-## Change the shrine walk or the close-ups
+## Change the featured statues or the close-ups
 
-- Statues in the walk: the `FEATURED` list in `app/page.tsx`. Phones show the first three.
-- Four product cards at the end of the home page: the `MORE` list in `app/page.tsx`.
+- Featured statues on the home page: the `FEATURED` list in `app/page.tsx`. Phones show the first three.
 - Close-up pictures: `scripts/details.mjs`, then type `npm run details`
 
 ## Change the address, hours, phone, email or map
@@ -84,6 +84,8 @@ These are hidden on the site until you add them:
 
 Please also check:
 
+- **Price of Buddha in brown:** it is NPR 150,000, much higher than the others (15,000 to 50,000). Is there one zero too many?
+- **Delivery, payment and returns:** [OWNER TO CONFIRM]. The site says nothing about them yet. Customers will ask: where do you deliver, what does it cost, how can they pay, and can they return a statue?
 - **Email:** the site now shows Rimpochebikram@gmail.com everywhere. Before, it showed rimpochearunahandicraft@gmail.com. Please confirm which one customers should use.
 - **Bajrapani:** the picture on the site differs from the real photo (WhatsApp, 2.15.55 PM) in its flames and scarves. Please compare them.
 - **Photos:** a new, clear photo is needed for Jambhala on a tall throne, Ganesh with the leaf frame, and Tara wrapped in plastic (WhatsApp, 2.15.34 PM).

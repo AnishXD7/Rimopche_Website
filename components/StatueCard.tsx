@@ -15,7 +15,7 @@ export default function StatueCard({ statue }: { statue: Statue }) {
       </span>
       <span className="card__name">{statue.name}</span>
       <span className="card__meta">{statue.finish}</span>
-      <span className="card__price">{priceOf(statue)}</span>
+      <span className="card__price">{statue.availability === "Sold" ? "Sold" : priceOf(statue)}</span>
       </StatueLink>
       <a className="card__chat" href={interestLink(statue)} target="_blank" rel="noopener" aria-label={`WhatsApp about ${statue.name}`}>WhatsApp</a>
     </article>

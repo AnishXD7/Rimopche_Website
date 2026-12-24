@@ -38,7 +38,7 @@ const entries: Entry[] = [
     price: "18000",
     deity: "Tara",
     finish: "Gold and brown",
-    line: "One foot rests on a lotus, ready to rise and help.",
+    line: "The goddess of compassion and protection, symbolizing hope, healing, and the power to overcome obstacles.",
     description:
       "Tara sits on a lotus base with her right hand open and lotus flowers rising at each shoulder. The face and jewellery are gold, the robe is a warm copper-brown, and small turquoise and red details run through the crown and necklaces.",
     alt: "Gold and copper-brown statue of Tara, seated on a lotus base with one foot resting on a small lotus.",
@@ -49,7 +49,7 @@ const entries: Entry[] = [
     price: "15000",
     deity: "Buddha",
     finish: "Gold and brown",
-    line: "One hand reaches down to touch the earth.",
+    line: "A timeless symbol of peace, wisdom, enlightenment, and inner harmony.",
     description:
       "The Buddha sits in stillness, his right hand reaching to the earth and a bowl resting in his left. A gold face and body stand out against a deep brown robe with a finely patterned gold edge.",
     alt: "Buddha statue with a gold face and brown robe, right hand touching the earth and a bowl in the left hand.",
@@ -60,7 +60,7 @@ const entries: Entry[] = [
     price: "15000",
     deity: "Manjushree",
     finish: "Gold and brown",
-    line: "The raised sword cuts through confusion.",
+    line: "The embodiment of wisdom, knowledge, and enlightenment, symbolizing the power to overcome ignorance.",
     description:
       "Manjushree lifts a sword in his right hand, while a lotus rises beside his left shoulder. The crown, scrolls and jewellery are gold, set against copper-brown legs and base.",
     alt: "Statue of Manjushree seated on a lotus base, raising a sword, with a lotus at the left shoulder.",
@@ -71,7 +71,7 @@ const entries: Entry[] = [
     price: "30000",
     deity: "Guru Rinpoche",
     finish: "Gold and brown",
-    line: "Seated high on a double lotus, vajra in hand.",
+    line: "Symbolizing spiritual wisdom, protection, and transformation.",
     description:
       "Guru Rinpoche holds a vajra in his right hand and a skull cup with a vase in his left. He sits on a tall double lotus with broad gold-edged petals.",
     alt: "Statue of Guru Rinpoche holding a vajra, seated on a tall double lotus base with gold-edged petals.",
@@ -82,7 +82,7 @@ const entries: Entry[] = [
     price: "15000",
     deity: "Bajrapani",
     finish: "Painted",
-    line: "A fierce protector, standing in a ring of flame.",
+    line: "The powerful protector of Buddhist teachings, symbolizing strength, courage, and the energy to overcome negativity.",
     description:
       "Bajrapani steps forward with a vajra raised in his right hand. Behind him stands a ring of flames, painted in red and orange with gold tips.",
     alt: "Statue of Bajrapani stepping forward with a raised vajra, in front of a painted ring of flames.",
@@ -214,7 +214,7 @@ export type Statue = Omit<Entry, "alt"> & { href: string; image: StatueImage; ph
 
 export const statues: Statue[] = entries.map(({ alt, ...entry }) => ({
   ...entry,
-  href: `/collection/#statue-${entry.slug}`,
+  href: `/collection/${entry.slug}/`,
   image: { ...(cutouts as Record<string, Picture>)[entry.slug], alt },
   photos: (photos as Record<string, Picture[]>)[entry.slug],
 }));
@@ -225,5 +225,6 @@ export const findStatue = (slug: string) => statues.find((s) => s.slug === slug)
 export const priceOf = (s: Statue) =>
   s.price && /^\d+$/.test(s.price) ? `NPR ${Number(s.price).toLocaleString("en-US")}` : (s.price ?? "Price on request");
 
-/** The WhatsApp link on every statue. The page address shows which one is meant. */
-export const interestLink = (s: Statue) => whatsappLink(`Hello, I am interested in ${s.name}\n${site.url}${s.href}`);
+/** The WhatsApp link on every statue. The price and page address show which one is meant, and WhatsApp shows its picture. */
+export const interestLink = (s: Statue) =>
+  whatsappLink(`Hello, I am interested in ${s.name}${s.price ? ` (${priceOf(s)})` : ""}\n${site.url}${s.href}`);

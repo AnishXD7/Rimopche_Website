@@ -18,6 +18,10 @@ html {
   /* The one left and right edge that every part of the page lines up with. Content stops growing at 1920 px. */
   --edge: max(24px, 3.5vw, (100vw - 1786px) / 2);
   --header: 5.25rem;
+  /* Two corner sizes for the whole site: buttons, menus and pictures, then large panels. */
+  --round: 0.5rem;
+  --round-panel: 1rem;
+  scroll-padding-top: var(--header);
   background: var(--color-night);
   color-scheme: dark;
   scrollbar-color: var(--color-bronze) var(--color-night);
@@ -78,6 +82,11 @@ body {
   position: relative;
   width: 100%;
   padding-top: 2rem;
+  text-align: center; /* Under the statue. Beside it on wide screens. */
+}
+
+.statue__text .statue__link::after {
+  transform-origin: center;
 }
 
 .statue__name {
@@ -153,6 +162,10 @@ body {
     bottom: var(--floor);
     width: 36%;
     padding: 0;
+    text-align: left;
+  }
+  .statue__text .statue__link::after {
+    transform-origin: left;
   }
 }
 
@@ -195,6 +208,7 @@ main:focus {
   min-height: 3.25rem;
   padding: 0.6rem 1.6rem;
   border: 1px solid var(--color-gold);
+  border-radius: var(--round);
   background: var(--color-gold);
   color: var(--color-night);
   font-size: calc(var(--text) * 1.125);
@@ -255,7 +269,7 @@ button {
   gap: 2.5rem;
   height: var(--header);
   padding-inline: var(--edge);
-  transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), background-color 0.4s;
+  transition: background-color 0.4s;
 }
 
 .header__menu,
@@ -270,13 +284,13 @@ button {
   color: var(--color-gold);
 }
 
-/* A gold line grows under the link. */
+/* A gold line marks the page the visitor is on. */
 .header__links a {
   position: relative;
   justify-self: start;
 }
 
-.header__links a::after {
+.header__links [aria-current]::after {
   content: "";
   position: absolute;
   right: 0;
@@ -284,19 +298,6 @@ button {
   left: 0;
   height: 1px;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-.header__links a:hover::after,
-.header__links [aria-current]::after {
-  transform: none;
-}
-
-/* The line that follows the mouse along the menu. While it is shown, the links keep their own lines hidden. */
-.header__line {
-  display: none;
 }
 
 /* Phones: a panel under the header. */
@@ -339,30 +340,8 @@ button {
   }
 }
 
-@media (min-width: 768px) {
-  .header__links[data-follow] .header__line {
-    position: absolute;
-    bottom: 0.45rem;
-    left: 0;
-    display: block;
-    width: 1px;
-    height: 1px;
-    background: var(--color-gold);
-    transform-origin: left;
-    transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
-    pointer-events: none;
-  }
-  .header__links[data-follow] a::after {
-    visibility: hidden;
-  }
-}
-
 .header[data-solid] {
-  background: rgb(18 7 8 / 0.94);
-}
-
-.header[data-away]:not(:focus-within) {
-  transform: translateY(-100%);
+  background: var(--color-night);
 }
 
 .header__brand {
@@ -494,6 +473,7 @@ button {
 .hero__text {
   position: relative;
   padding: 0.75rem var(--edge) 2.5rem;
+  text-align: center;
   font-size: calc(var(--text) * 1.125);
   line-height: 1.5;
 }
@@ -530,6 +510,7 @@ button {
     bottom: calc(1.5rem + 4svh);
     width: min(37vw, 36rem);
     padding: 0;
+    text-align: left;
   }
   .hero__text h1 {
     font-size: clamp(1.75rem, 0.9rem + 2.45vw, 3.75rem);
@@ -581,7 +562,8 @@ button {
 .card__link {
   display: grid;
   flex: 1;
-  grid-template-rows: auto auto auto 1fr;
+  /* The price stands at the bottom, so prices line up when a name takes two lines. */
+  grid-template-rows: auto auto 1fr auto;
 }
 
 .card__chat {
@@ -592,6 +574,7 @@ button {
   margin-top: 0.9rem;
   padding-inline: 0.5rem;
   border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: var(--round);
   text-align: center;
   transition: background-color 0.4s, color 0.4s;
 }
@@ -606,7 +589,8 @@ button {
   display: block;
   aspect-ratio: 4 / 5;
   margin-bottom: 1.1rem;
-  background: radial-gradient(70% 62% at 50% 66%, var(--color-maroon), transparent);
+  /* Fades out before the edges, so no box is seen. */
+  background: radial-gradient(50% 42% at 50% 58%, var(--color-maroon), transparent);
 }
 
 /* Lamp glow that follows the mouse, always behind the statue. */
@@ -786,8 +770,10 @@ button {
 .filters select {
   width: 100%;
   height: 3rem;
-  padding-inline: 0.9rem;
-  border: 1px solid rgb(217 165 68 / 0.5);
+  padding-inline: 0.9rem 2.1rem;
+  text-overflow: ellipsis;
+  border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: var(--round);
   appearance: none;
   background: var(--color-night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23d9a544' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.7rem;
   color: var(--color-cream);
@@ -836,6 +822,7 @@ html:has(dialog[open]) {
   margin: 1rem 1rem 0;
   padding-inline: 1.25rem;
   border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: var(--round);
   background: var(--color-night);
 }
 
@@ -843,6 +830,15 @@ html:has(dialog[open]) {
   display: grid;
   gap: 2.5rem;
   padding-block: 4.75rem 4rem;
+}
+
+/* A statue's own page: the same layout, under the header. */
+.product .sheet__inner {
+  padding-block: 1.5rem 2rem;
+}
+
+.product .sheet__stage {
+  top: calc(var(--header) + 1rem);
 }
 
 /* The 3D statue, on top of its photo. */
@@ -865,7 +861,7 @@ html:has(dialog[open]) {
   margin-inline: auto;
 }
 
-.sheet .buy {
+.buy {
   margin-top: 1.75rem;
 }
 
@@ -924,6 +920,11 @@ html:has(dialog[open]) {
   cursor: zoom-in;
 }
 
+.photos button,
+.photos img {
+  border-radius: var(--round);
+}
+
 .photos img {
   display: block;
   width: 100%;
@@ -935,6 +936,7 @@ html:has(dialog[open]) {
   right: 0;
   bottom: 0;
   padding: 0.5rem 1rem;
+  border-radius: var(--round) 0;
   background: rgb(18 7 8 / 0.86);
 }
 
@@ -964,7 +966,8 @@ html:has(dialog[open]) {
 
 .zoom__bar button {
   padding-inline: 1.1rem;
-  border: 1px solid rgb(217 165 68 / 0.5);
+  border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: var(--round);
   background: var(--color-night);
 }
 
@@ -1008,7 +1011,7 @@ html:has(dialog[open]) {
   display: grid;
   overflow: hidden;
   border: 1px solid rgb(217 165 68 / 0.6);
-  border-radius: 1.25rem;
+  border-radius: var(--round-panel);
   background: linear-gradient(120deg, rgb(58 14 20 / 0.75), rgb(58 14 20 / 0.2));
 }
 
@@ -1183,11 +1186,6 @@ html:has(dialog[open]) {
   background-size: 100% 1px;
 }
 
-.header__links a span {
-  display: inline-block;
-  transition: translate 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
 /* A small gold diamond marks the page the visitor is on. */
 .header__links [aria-current]::before {
   content: "";
@@ -1225,10 +1223,9 @@ html:has(dialog[open]) {
   box-shadow: 0 0 2.25rem rgb(217 165 68 / 0.28);
 }
 
-/* The outlined WhatsApp button fills with gold from below. */
+/* The outlined WhatsApp button turns gold under the mouse. */
 .card__chat {
-  background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 100% 0 no-repeat;
-  transition: background-size 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), color 0.4s, border-color 0.4s, box-shadow 0.4s;
+  transition: background-color 0.25s, color 0.25s, border-color 0.4s, box-shadow 0.4s;
 }
 
 .filters select {
@@ -1258,8 +1255,8 @@ html:has(dialog[open]) {
 
 .contact .facts > div {
   padding: 1.35rem 1.5rem 1.5rem;
-  border: 1px solid rgb(217 165 68 / 0.28);
-  border-radius: 1rem;
+  border: 1px solid rgb(217 165 68 / 0.6);
+  border-radius: var(--round-panel);
   background: linear-gradient(120deg, rgb(58 14 20 / 0.55), rgb(58 14 20 / 0.12));
   transition: border-color 0.4s, box-shadow 0.4s, scale 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
@@ -1347,9 +1344,17 @@ html:has(dialog[open]) {
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45), 0 0 2rem rgb(217 165 68 / 0.08);
   }
 
+  /* The card lifts and turns under the mouse. This keeps hold of the mouse at the button's edges, so it never blinks. */
+  .card__chat {
+    position: relative;
+  }
+  .card__chat:hover::after {
+    content: "";
+    position: absolute;
+    inset: -0.85rem -0.6rem;
+  }
+
   .card__chat:hover {
-    background-color: transparent;
-    background-size: 100% 100%;
     border-color: var(--color-gold);
     box-shadow: 0 0 1.75rem rgb(217 165 68 / 0.2);
   }
@@ -1527,16 +1532,19 @@ html:has(dialog[open]) {
   }
 }
 
-/* With animations off, the large statues are photos instead of 3D, so they zoom too. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .walk .statue__figure {
-    pointer-events: auto;
+/* The large statues on the home page zoom a little. So does the product view when animations are off, as it is a photo then. */
+@media (hover: hover) and (pointer: fine) {
+  .walk .statue__figure img {
+    transition: scale 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) !important;
   }
-  .walk .statue__figure img,
+  .walk .statue__figure:hover img {
+    scale: 1.05;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .sheet .sheet__stage img {
     transition: scale 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) !important;
   }
-  .walk .statue__figure:hover img,
   .sheet .sheet__stage:hover img {
     scale: 1.05;
   }
@@ -1629,14 +1637,14 @@ html:has(dialog[open]) {
   }
 
   .intro {
-    animation: intro 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.1s backwards;
+    animation: intro 0.55s cubic-bezier(0.215, 0.61, 0.355, 1) 0.05s backwards;
   }
   .intro--2 {
-    animation-delay: 0.22s;
+    animation-delay: 0.12s;
   }
   /* The first cards on the Collection page arrive one after another. Later rows are in components/StatueGrid.tsx. */
   .grid--first .card:nth-child(-n + 8) {
-    animation: card-in 1.2s cubic-bezier(0.215, 0.61, 0.355, 1) calc(0.25s + sibling-index() * 0.1s) backwards;
+    animation: card-in 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) calc(0.08s + sibling-index() * 0.05s) backwards;
   }
   .contact .facts > div {
     animation: intro 1s cubic-bezier(0.215, 0.61, 0.355, 1) calc(0.12s + sibling-index() * 0.1s) backwards;
@@ -1672,9 +1680,6 @@ html:has(dialog[open]) {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .header__links a:hover span {
-      translate: 0 -2px;
-    }
     .visit .facts > div:hover {
       translate: 4px 0;
     }
@@ -1750,6 +1755,13 @@ html:has(dialog[open]) {
   }
 }
 
+/* With device animations off, the first cards on the Collection page light up one after another without moving. */
+@media (prefers-reduced-motion: reduce) {
+  .grid--first .card:nth-child(-n + 8) {
+    animation: go-dark 0.35s linear calc(sibling-index() * 0.06s) reverse both;
+  }
+}
+
 @keyframes go-dark {
   to {
     opacity: 0;
@@ -1759,7 +1771,7 @@ html:has(dialog[open]) {
 @keyframes card-in {
   from {
     opacity: 0;
-    translate: 0 2.2rem;
+    translate: 0 5rem;
   }
 }
 
@@ -1780,18 +1792,6 @@ html:has(dialog[open]) {
   }
 }
 
-/* ---- Gold line along the top: how far down the page the visitor is. Moved by components/Reveal.tsx. ---- */
-.progress {
-  position: fixed;
-  z-index: 55;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-bronze, #9a6a35), var(--color-gold));
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-}
-
 /* ---- One band of light crosses the statue as its card arrives ---- */
 @media (prefers-reduced-motion: no-preference) {
   .card[data-lit] .card__shine {
@@ -1803,8 +1803,8 @@ html:has(dialog[open]) {
     opacity: 0;
   }
   .card[data-lit] .card__shine::after {
-    background: linear-gradient(105deg, transparent 32%, rgb(255 226 165 / 0.6) 50%, transparent 68%);
-    animation: sweep 1s cubic-bezier(0.37, 0, 0.63, 1) both;
+    background: linear-gradient(105deg, transparent 32%, rgb(255 232 180 / 0.8) 50%, transparent 68%);
+    animation: sweep 0.75s cubic-bezier(0.37, 0, 0.63, 1) both;
   }
 }
 
@@ -1817,83 +1817,66 @@ html:has(dialog[open]) {
   }
 }
 
-/* ---- Shrine walk ---- */
+/* ---- Featured statues: one below another, on one lamp glow that stays behind them ---- */
 .walk {
-  height: calc((var(--count-phone) * 62 + 100) * 1svh);
+  position: relative;
+  isolation: isolate;
 }
 
-.walk__stage {
+.walk__back {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.walk__view {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  background: radial-gradient(75% 80% at 50% 55%, rgb(58 14 20 / 0.95) 0%, rgb(58 14 20 / 0.5) 50%, transparent 100%);
 }
 
-/* How far along the walk the visitor is. */
-.walk__bar {
+/* The glow fades in and out at the two ends, without a hard edge. */
+.walk__back::before,
+.walk__back::after {
+  content: "";
   position: absolute;
-  z-index: 3;
-  top: 50%;
-  right: calc(var(--edge) / 2);
-  width: 1px;
-  height: 22svh;
-  background: rgb(253 248 243 / 0.18);
-  transform: translateY(-50%);
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 45svh;
+  background: linear-gradient(var(--color-night), transparent);
 }
 
-.walk__bar i {
-  display: block;
-  height: 100%;
-  background: var(--color-gold);
-  transform: scaleY(0);
-  transform-origin: top;
+.walk__back::after {
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--color-night));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .walk__bar {
-    display: none;
-  }
-}
-
-.walk[data-still] .walk__bar {
-  display: none;
-}
-
-.walk__canvas {
-  position: absolute;
-  inset: 0;
-}
-
-.walk__item.statue {
-  position: absolute;
-  inset: 0;
-  height: 100svh;
+.walk__stand.statue {
   min-height: 0;
-  pointer-events: none;
+  overflow: visible;
+  grid-template-rows: auto auto;
+  /* Starts below the menu bar, so it never covers a crown. */
+  --fig-h: min(34vw + 14rem, 66vw / var(--ratio), 42svh, var(--h) * 1px);
+  padding-block: calc(var(--header) + 1rem) 2rem;
 }
 
-@media (max-width: 639px), (orientation: portrait) {
-  .walk__item.statue {
-    grid-template-rows: auto auto;
-    align-content: center;
-    padding-bottom: 1.5rem;
+/* A link reached with the keyboard is never left in the dark. */
+.walk .statue__text:focus-within > * {
+  opacity: 1 !important;
+}
+
+/* The place stays still here while scrolling lights the statue, then brings its words. */
+@media (prefers-reduced-motion: no-preference) {
+  .walk__stand.statue {
+    position: sticky;
+    top: 0;
   }
-}
-
-.walk__item .statue__link {
-  pointer-events: auto;
-}
-
-.walk__item .statue__glow {
-  display: none;
-}
-
-.walk__item img {
-  opacity: 0;
-}
-
-.walk__item .statue__text {
-  visibility: hidden;
+  .walk__item::after {
+    content: "";
+    display: block;
+    height: 50svh;
+  }
 }
 
 .walk__item:nth-of-type(n + 4) {
@@ -1901,59 +1884,19 @@ html:has(dialog[open]) {
 }
 
 @media (min-width: 640px) and (orientation: landscape) {
-  .walk {
-    height: calc((var(--count) * 68 + 100) * 1svh);
+  .walk__view {
+    background: radial-gradient(62% 90% at 62% 60%, rgb(58 14 20 / 0.95) 0%, rgb(58 14 20 / 0.62) 45%, transparent 100%);
   }
   .walk__item:nth-of-type(n + 4) {
     display: block;
   }
-}
-
-/* Still version: one statue after another, no pinning. */
-@media (prefers-reduced-motion: reduce) {
-  .walk {
-    height: auto;
-  }
-  .walk__stage {
-    position: relative;
-    height: auto;
-  }
-  .walk__item.statue {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-  }
-  .walk__item .statue__glow {
+  .walk__stand.statue {
+    --fig-h: min(46vw, 40vw / var(--ratio), 76svh, 100svh - var(--header) - 6svh, 46rem, var(--h) * 1px);
+    --floor: 4svh;
     display: block;
+    height: calc(var(--header) + var(--fig-h) + 6svh);
+    padding: 0;
   }
-  .walk__item img {
-    opacity: 1;
-  }
-  .walk__item .statue__text {
-    visibility: visible;
-  }
-}
-
-.walk[data-still] {
-  height: auto;
-}
-.walk[data-still] .walk__stage {
-  position: relative;
-  height: auto;
-}
-.walk[data-still] .walk__item.statue {
-  position: relative;
-  height: auto;
-  min-height: 100svh;
-}
-.walk[data-still] .statue__glow {
-  display: block;
-}
-.walk[data-still] .walk__item img {
-  opacity: 1;
-}
-.walk[data-still] .statue__text {
-  visibility: visible;
 }
 
 /* ---- A section that warms from black to maroon while it is on screen ---- */
@@ -1989,6 +1932,7 @@ html:has(dialog[open]) {
 
 .study__picture {
   overflow: hidden;
+  border-radius: var(--round);
 }
 
 .study__picture img {
@@ -2004,46 +1948,60 @@ html:has(dialog[open]) {
   line-height: 1.5;
 }
 
-/* Never shown larger than the photo. */
-.study__part--bowl {
+/* The two upper close-ups are equally high and end where the wide one ends. Never shown larger than the photos (540 and 400 px). */
+.study__part {
   width: 100%;
-  max-width: min(70vw, 540px);
 }
 
+.study__part--bowl,
 .study__part--hand {
-  width: 74%;
-  max-width: min(54vw, 400px);
-  justify-self: end;
+  max-width: 540px;
+}
+
+@media (min-width: 640px) {
+  .study {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2.5rem 1.5rem;
+  }
+  .study__head,
+  .study__part--petals {
+    grid-column: 1 / -1;
+  }
+  .study__part--bowl .study__picture {
+    aspect-ratio: 1.35;
+  }
+  .study__part--hand .study__picture {
+    aspect-ratio: 1;
+  }
+  .study__part--bowl img,
+  .study__part--hand img {
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 @media (min-width: 900px) {
   .study {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 4rem 2rem;
+    --small: min((100vw - 2 * var(--edge) - 19rem) / 2.35, 400px);
+    grid-template-columns: 1fr calc(1.35 * var(--small)) var(--small);
+    gap: 3rem 1.5rem;
     padding-block: 5rem 2.5rem;
   }
   .study__head {
-    grid-column: 1 / 5;
+    grid-column: 1;
     grid-row: 1 / 3;
-    align-self: center;
   }
   .study__part--petals {
-    grid-column: 5 / -1;
+    grid-column: 2 / -1;
     grid-row: 2;
-    width: 100%;
-    max-width: 1140px;
   }
   .study__part--bowl {
-    grid-column: 5 / 9;
+    grid-column: 2;
     grid-row: 1;
-    max-width: min(30vw, 540px);
   }
   .study__part--hand {
-    grid-column: 9 / 13;
+    grid-column: 3;
     grid-row: 1;
-    width: 100%;
-    max-width: min(24vw, 400px);
-    justify-self: end;
   }
 }
 
@@ -2092,7 +2050,7 @@ html:has(dialog[open]) {
 .footer__map {
   height: 13rem;
   border: 1px solid rgb(217 165 68 / 0.6);
-  border-radius: 1rem;
+  border-radius: var(--round-panel);
 }
 
 @media (min-width: 768px) {
@@ -2120,6 +2078,36 @@ html:has(dialog[open]) {
   padding-top: 1.25rem;
   border-top: 1px solid rgb(253 248 243 / 0.14);
   font-size: var(--text);
+}
+
+/* Phones: everything stands under the lotus, in the middle, and the last line stays clear of the chat button. */
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: 5rem;
+    text-align: center;
+  }
+  .footer__logo,
+  .footer__logo + p {
+    margin-inline: auto;
+  }
+  .footer__links {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    gap: 1rem;
+  }
+  .footer nav {
+    justify-items: center;
+  }
+}
+
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  .footer a,
+  .facts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
 }
 
 /* ---- WhatsApp chat button ---- */
@@ -2172,13 +2160,5 @@ html:has(dialog[open]) {
   .chat {
     right: 1.5rem;
     bottom: 1.5rem;
-  }
-  .chat:hover,
-  .chat:focus-visible {
-    padding-inline: 1.1rem 1.4rem;
-  }
-  .chat:hover span,
-  .chat:focus-visible span {
-    display: inline;
   }
 }
