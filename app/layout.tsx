@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Marcellus, Mukta } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Interactions from "@/components/Interactions";
+import Reveal from "@/components/Reveal";
 import SmoothScroll from "@/components/SmoothScroll";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/lib/site";
@@ -37,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="content" tabIndex={-1}>{children}</main>
         <Footer />
+        <Reveal />
+        <Interactions />
         <aside aria-label="Chat">
           <WhatsAppButton />
         </aside>

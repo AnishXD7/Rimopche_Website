@@ -26,6 +26,8 @@ export default function DetailStudy({ statue }: { statue: Statue }) {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".study__part").forEach((part) => {
           const picture = part.querySelector(".study__picture");
+          // The close-up drifts inside its frame while the page scrolls.
+          gsap.fromTo(part.querySelector("img"), { yPercent: -3.5, scale: 1.08 }, { yPercent: 3.5, scale: 1.08, ease: "none", scrollTrigger: { trigger: part, start: "top bottom", end: "bottom top", scrub: 0.6 } });
           gsap.timeline({ scrollTrigger: { trigger: part, start: "top 78%", once: true } })
             .from(picture, { clipPath: "inset(0% 50% 0% 50%)", duration: 1.6, ease: "sine.inOut" })
             .from(part.querySelector("img"), { opacity: 0, duration: 1.6, ease: "sine.inOut" }, 0)
@@ -36,9 +38,9 @@ export default function DetailStudy({ statue }: { statue: Statue }) {
     { scope: root },
   );
   return (
-    <section ref={root} id="details" className="study wrap" aria-labelledby="study-title">
+    <section ref={root} id="details" className="study wrap" data-tone aria-labelledby="study-title">
       <div className="study__head">
-        <h2 id="study-title" className="title">Look closer</h2>
+        <h2 id="study-title" className="title" data-lines>Look closer</h2>
         <p>Three details from one statue, Guru Rinpoche on double lotus.</p>
         <StatueLink className="link" statue={statue}>See the whole statue</StatueLink>
       </div>

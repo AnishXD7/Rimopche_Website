@@ -218,7 +218,8 @@ function Walker({ state }: { state: RefObject<ShrineState> }) {
   return null;
 }
 
-export default function ShrineCanvas({ state, phone, count, awake, onReady }: Props & { count: number; awake: boolean }) {
+/** `bare` shows only the statue, without lamps, haze and dust. Used in the product view. */
+export default function ShrineCanvas({ state, phone, count, awake, onReady, bare = false }: Props & { count: number; awake: boolean; bare?: boolean }) {
   const steps = Array.from({ length: count }, (_, i) => i);
   const side = phone ? 0 : 0.32;
   return (
@@ -238,7 +239,7 @@ export default function ShrineCanvas({ state, phone, count, awake, onReady }: Pr
       }}
     >
       <Walker state={state} />
-      {steps.map((i) => (
+      {!bare && steps.map((i) => (
         <group key={i}>
           <Glow state={state} follow={i} position={[side * 0.9, -0.12, -i * GAP * D - 0.6]} scale={2.3} color="#5a1720" strength={0.62} />
           {/* Lamps beside the path, seen while walking between statues. */}
@@ -247,7 +248,7 @@ export default function ShrineCanvas({ state, phone, count, awake, onReady }: Pr
         </group>
       ))}
       {steps.map((i) => <Figure key={i} index={i} state={state} onReady={onReady} />)}
-      <Dust count={phone ? 160 : 520} depth={D * (GAP * count + 1)} />
+      {!bare && <Dust count={phone ? 160 : 520} depth={D * (GAP * count + 1)} />}
     </Canvas>
   );
 }

@@ -6,7 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { Statue } from "@/content/statues";
-import { MOTION_OK, useMedia, WIDE } from "@/lib/media";
+import { MOTION_OK, useMedia, useWebgl, WIDE } from "@/lib/media";
+import { useOpenStatue } from "@/lib/open-statue";
 import { lightAt, type ShrineState } from "@/lib/shrine";
 import StatueLink from "./StatueLink";
 import StatuePicture from "./StatuePicture";
@@ -16,9 +17,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const ShrineCanvas = dynamic(() => import("./ShrineCanvas"), { ssr: false });
 /** Phones walk past the first three statues only. */
 const PHONE_COUNT = 3;
-
-let webgl: boolean | undefined;
-const hasWebgl = () => (webgl ??= !!document.createElement("canvas").getContext("webgl2"));
 
 export default function ShrineWalk({ statues }: { statues: Statue[] }) {
   const root = useRef<HTMLElement>(null);
@@ -30,6 +28,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
   const motion = useMedia(MOTION_OK);
   const wide = useMedia(WIDE);
   const gl = useWebgl();
+  const covered = !!useOpenStatue(); // Rests while a statue is open over it.
   const count = wide ? statues.length : PHONE_COUNT;
 
   useEffect(() => {
@@ -59,6 +58,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
         x: 0, y: 0, height: 1, level: 0, sweep: 0,
       }));
 
+      const bar = el.querySelector(".walk__bar i");
       const measure = () => {
         const box = stage.getBoundingClientRect();
         imgs.forEach((img, i) => {
@@ -67,6 +67,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
         });
       };
       const draw = () => {
+        gsap.set(bar, { scaleY: s.progress / count });
         s.items.forEach((item, i) => {
           const { level, text, sweep } = lightAt(s.progress - i, i === s.items.length - 1);
           item.level = level;
@@ -127,9 +128,10 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
       <div className="walk__stage">
         {motion && gl && near && (
           <div className="walk__canvas" aria-hidden="true">
-            <ShrineCanvas key={count} state={state} phone={!wide} count={count} awake={awake} onReady={onReady} />
+            <ShrineCanvas key={count} state={state} phone={!wide} count={count} awake={awake && !covered} onReady={onReady} />
           </div>
         )}
+        <span className="walk__bar" aria-hidden="true"><i /></span>
         {statues.map((statue) => (
           <article
             key={statue.slug}
@@ -153,14 +155,4 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
       </div>
     </section>
   );
-}
-
-/** True until checked, so the page does not change shape on normal devices. */
-function useWebgl() {
-  const [ok, setOk] = useState(true);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOk(hasWebgl());
-  }, []);
-  return ok;
 }

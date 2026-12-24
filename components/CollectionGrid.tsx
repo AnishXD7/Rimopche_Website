@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { statues } from "@/content/statues";
-import StatueCard from "./StatueCard";
+import StatueGrid from "./StatueGrid";
 
 const FILTERS = [
   { key: "deity", label: "Deity" },
@@ -26,7 +26,7 @@ export default function CollectionGrid() {
 
   return (
     <>
-      <div className="filters">
+      <div className="filters intro intro--2">
         {groups.map((g) => (
           <label key={g.key}>
             <span>{g.label}</span>
@@ -40,7 +40,7 @@ export default function CollectionGrid() {
         {active && <button type="button" className="link" onClick={() => setChosen(NONE)}>Clear filters</button>}
       </div>
       {shown.length ? (
-        <div className="grid">{shown.map((s) => <StatueCard key={s.slug} statue={s} />)}</div>
+        <StatueGrid statues={shown} className="grid--first" />
       ) : (
         <p className="empty">No statue matches both filters. Clear one to see more.</p>
       )}

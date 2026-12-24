@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Visit() {
   return (
     <section className="wrap page" aria-labelledby="visit-title">
-      <div className="visit">
+      <div className="visit intro intro--open" data-glow>
         <div className="visit__info">
           <h1 id="visit-title" className="title">Visit Our Store</h1>
           <dl className="facts">

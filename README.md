@@ -87,3 +87,9 @@ Please also check:
 - **Bajrapani:** the picture on the site differs from the real photo (WhatsApp, 2.15.55 PM) in its flames and scarves. Please compare them.
 - **Photos:** a new, clear photo is needed for Jambhala on a tall throne, Ganesh with the leaf frame, and Tara wrapped in plastic (WhatsApp, 2.15.34 PM).
 - **Two short statue videos:** not used. They are small, and each one blends one statue into another.
+
+## Change the speed of the hero film
+
+1. Open `components/HeroVideo.tsx`.
+2. Change the number after `const SPEED =`. `1` is slow, `1.6` is the speed now, `2` is fast.
+3. Save, then run `npm run build`.

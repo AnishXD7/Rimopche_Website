@@ -1,23 +1,43 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { priceOf } from "@/content/statues";
+import { MOTION_OK } from "@/lib/media";
 import { closeStatue, useOpenStatue } from "@/lib/open-statue";
 import OrderButtons from "./OrderButtons";
 import PhotoZoom from "./PhotoZoom";
-import StatuePicture from "./StatuePicture";
+import StatueStage from "./StatueStage";
+
+gsap.registerPlugin(useGSAP);
 
 /** One statue, shown over the page. */
 export default function StatueDialog() {
-  const statue = useOpenStatue();
+  const open = useOpenStatue();
+  // The last statue stays in place while the window fades out.
+  const [statue, setStatue] = useState(open);
+  if (open && open !== statue) setStatue(open);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const d = dialog.current!;
-    if (statue && !d.open) d.showModal();
-    if (!statue && d.open) d.close();
-    d.scrollTop = 0;
-  }, [statue]);
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+    if (open) d.scrollTop = 0;
+  }, [open]);
+
+  // Name, line, price and details rise in one after another.
+  useGSAP(
+    () => {
+      if (!open) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.from(".sheet__info > :not(dialog)", { opacity: 0, y: 28, duration: 1, ease: "power3.out", stagger: 0.1, delay: 0.3, clearProps: "opacity,transform" });
+      });
+    },
+    { scope: dialog, dependencies: [open], revertOnUpdate: true },
+  );
 
   const details = statue
     ? [
@@ -45,10 +65,8 @@ export default function StatueDialog() {
             <button type="button" onClick={() => dialog.current?.close()}>Close</button>
           </div>
           <div className="wrap sheet__inner">
-            <div className="sheet__stage">
-              <StatuePicture key={statue.slug} picture={statue.image} alt={statue.image.alt} sizes="(min-width: 900px) 36vw, 70vw" priority />
-            </div>
-            <div>
+            <StatueStage key={statue.slug} statue={statue} open={!!open} />
+            <div className="sheet__info">
               <h2 id="sheet-title" className="title title--page">{statue.name}</h2>
               <p className="lead">{statue.line}</p>
               <OrderButtons statue={statue} />

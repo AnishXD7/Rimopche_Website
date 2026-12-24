@@ -2,16 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { MOTION_OK, WIDE } from "@/lib/media";
 import { site } from "@/lib/site";
 import Lotus from "./Lotus";
 
-gsap.registerPlugin(useGSAP, SplitText);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-/** The still picture shows this moment of the film, in seconds. Same number as STILL in scripts/film.mjs. */
+/** The still picture shows this moment of the film, in seconds. Same number as STILL in scripts/turn.mjs. */
 const OPEN = 3.6;
+/** How fast the statues turn and change over. 1 is the speed of the film itself. */
+const SPEED = 1.6;
+/** How fast the opening plays after the lotus. 1 is the normal speed. */
+const OPENING = 1.35;
 const LOADER = { min: 1.5, max: 5 };
 
 export default function HeroVideo() {
@@ -26,6 +31,8 @@ export default function HeroVideo() {
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     // The owner wants the film to play for everyone, also when device animations are off.
     let visible = true;
+    v.defaultPlaybackRate = SPEED; // Kept when the file changes.
+    v.playbackRate = SPEED;
     v.muted = true; // Browsers only allow a film to start by itself without sound.
 
     const play = () => {
@@ -68,6 +75,10 @@ export default function HeroVideo() {
       const html = document.documentElement;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
+        // The hero light goes down before the first statue of the walk is lit. The words leave a little faster.
+        const leave = { trigger: root.current, start: "top top", end: "bottom 15%", scrub: true };
+        gsap.to(root.current, { opacity: 0, ease: "sine.in", scrollTrigger: leave });
+        gsap.to(".hero__text", { y: -70, ease: "none", scrollTrigger: leave });
         if (!("loader" in html.dataset)) return;
         const v = video.current!;
         let alive = true;
@@ -75,20 +86,23 @@ export default function HeroVideo() {
         const fill = gsap.quickTo(state, "fill", {
           duration: 0.6,
           ease: "power3.out",
-          onUpdate: () => gsap.set(".lotus__fill", { clipPath: `inset(${100 - state.fill}% 0% 0% 0%)` }),
+          onUpdate: () => {
+            gsap.set(".lotus__fill", { clipPath: `inset(${100 - state.fill}% 0% 0% 0%)` });
+            gsap.set(".loader__name", { clipPath: `inset(0% ${100 - state.fill}% 0% 0%)` });
+          },
         });
         const split = SplitText.create(".hero__text h1", { type: "lines", mask: "lines" });
-        // One opening: the lotus leaves, light rises on the film, then the words follow.
+        // One opening: lotus and name leave, the headline rises, then light comes up on the statue.
         const reveal = gsap
           .timeline({ paused: true, defaults: { duration: 1, ease: "power3.out" } })
           .addLabel("curtain", 0)
           .to(".loader", { opacity: 0, duration: 0.4, ease: "sine.inOut", onComplete: () => void delete html.dataset.loader }, "curtain")
-          .addLabel("light", "curtain+=0.2")
-          .from(".hero__film", { opacity: 0, duration: 1.6, ease: "sine.inOut" }, "light")
-          .addLabel("headline", "light+=0.5")
+          .addLabel("headline", "curtain+=0.25")
           .from(split.lines, { yPercent: 110, stagger: 0.12 }, "headline")
           .add(() => split.revert()) // Removes the line masks, so letters like g are never cut.
-          .addLabel("details", "headline+=0.45")
+          .addLabel("light", "headline+=0.45")
+          .from(".hero__film", { opacity: 0, duration: 1.6, ease: "sine.inOut" }, "light")
+          .addLabel("details", "light+=0.4")
           .from("[data-rise]", { opacity: 0, y: 24, stagger: 0.15 }, "details");
 
         const wait = (s: number) => new Promise((r) => setTimeout(r, s * 1000));
@@ -107,7 +121,7 @@ export default function HeroVideo() {
           // The film begins again from the dark as the lotus leaves.
           if (!v.paused) v.currentTime = 0.9;
           fill(100);
-          reveal.play();
+          reveal.timeScale(OPENING).play();
         });
         return () => {
           alive = false;
@@ -125,13 +139,15 @@ export default function HeroVideo() {
     <section ref={root} className="hero" data-film aria-label="Welcome">
       <div className="loader" aria-hidden="true">
         <Lotus className="loader__lotus" filled />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="loader__name" src="/logo/name.webp" width={820} height={150} alt="" />
       </div>
       <div className="hero__film">
         <picture>
           <source media={WIDE} type="image/avif" srcSet={poster("desktop", "avif")} />
           <source media={WIDE} srcSet={poster("desktop", "webp")} />
           <source type="image/avif" srcSet={poster("phone", "avif")} />
-          <img src={poster("phone", "webp")} alt="Gold and brown statue with three faces and eight arms, lit against a dark red background" fetchPriority="high" />
+          <img src={poster("phone", "webp")} alt="Gold and brown Tara statue seated on a lotus base, lit against a dark red background" fetchPriority="high" />
         </picture>
         <video
           ref={video}

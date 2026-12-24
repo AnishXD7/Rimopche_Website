@@ -35,7 +35,7 @@ const entries: Entry[] = [
   {
     slug: "tara",
     name: "Tara",
-    price: "50000",
+    price: "18000",
     deity: "Tara",
     finish: "Gold and brown",
     line: "One foot rests on a lotus, ready to rise and help.",
@@ -46,6 +46,7 @@ const entries: Entry[] = [
   {
     slug: "buddha",
     name: "Buddha",
+    price: "15000",
     deity: "Buddha",
     finish: "Gold and brown",
     line: "One hand reaches down to touch the earth.",
@@ -56,6 +57,7 @@ const entries: Entry[] = [
   {
     slug: "manjushree",
     name: "Manjushree",
+    price: "15000",
     deity: "Manjushree",
     finish: "Gold and brown",
     line: "The raised sword cuts through confusion.",
@@ -66,6 +68,7 @@ const entries: Entry[] = [
   {
     slug: "guru-rinpoche",
     name: "Guru Rinpoche",
+    price: "30000",
     deity: "Guru Rinpoche",
     finish: "Gold and brown",
     line: "Seated high on a double lotus, vajra in hand.",
@@ -76,6 +79,7 @@ const entries: Entry[] = [
   {
     slug: "bajrapani",
     name: "Bajrapani",
+    price: "15000",
     deity: "Bajrapani",
     finish: "Painted",
     line: "A fierce protector, standing in a ring of flame.",
@@ -86,6 +90,7 @@ const entries: Entry[] = [
   {
     slug: "tara-gold",
     name: "Green Tara",
+    price: "50000",
     deity: "Tara",
     finish: "Gold",
     line: "Lotus flowers open at each shoulder.",
@@ -96,6 +101,7 @@ const entries: Entry[] = [
   {
     slug: "chenrezig",
     name: "Chenrezig",
+    price: "35000",
     deity: "Chenrezig",
     finish: "Gold and brown",
     line: "Two hands meet in prayer, two hold beads and a lotus.",
@@ -106,6 +112,7 @@ const entries: Entry[] = [
   {
     slug: "namgyalma",
     name: "Namgyalma",
+    price: "50000",
     deity: "Namgyalma",
     finish: "Gold and brown",
     line: "Three faces, eight arms, one calm gaze.",
@@ -116,6 +123,7 @@ const entries: Entry[] = [
   {
     slug: "guru-rinpoche-staff",
     name: "Guru Rinpoche with staff",
+    price: "15000", 
     deity: "Guru Rinpoche",
     finish: "Gold and brown",
     line: "A tall staff rests at his shoulder.",
@@ -125,7 +133,8 @@ const entries: Entry[] = [
   },
   {
     slug: "guru-rinpoche-double-lotus",
-    name: "Guru Rinpoche on double lotus",
+    name: "Guru Rinpoche on double lotus",  
+    price: "35000",
     deity: "Guru Rinpoche",
     finish: "Gold and brown",
     line: "Staff at his shoulder, two rows of lotus below.",
@@ -136,6 +145,7 @@ const entries: Entry[] = [
   {
     slug: "guru-rinpoche-gold",
     name: "Golden Guru Rinpoche",
+    price: "35000",     
     deity: "Guru Rinpoche",
     finish: "Gold",
     line: "Gold from crown to lotus, patterned throughout.",
@@ -146,6 +156,7 @@ const entries: Entry[] = [
   {
     slug: "buddha-brown",
     name: "Buddha in brown",
+    price: "150000",
     deity: "Buddha",
     finish: "Brown",
     line: "A quiet face above a robe full of carving.",
@@ -156,6 +167,7 @@ const entries: Entry[] = [
   {
     slug: "namgyalma-gold",
     name: "Golden Namgyalma",
+    price: "50000", 
     deity: "Namgyalma",
     finish: "Gold and brown",
     line: "Eight arms open like a flower.",
@@ -166,6 +178,7 @@ const entries: Entry[] = [
   {
     slug: "jambhala-gold",
     name: "Golden Jambhala",
+    price: "50000",
     deity: "Jambhala",
     finish: "Gold",
     line: "A generous figure in a frame of gold leaves.",
@@ -176,6 +189,7 @@ const entries: Entry[] = [
   {
     slug: "jambhala-painted",
     name: "Painted Jambhala",
+    price: "50000", 
     deity: "Jambhala",
     finish: "Painted",
     line: "Every petal and leaf in full colour.",
@@ -186,6 +200,7 @@ const entries: Entry[] = [
   {
     slug: "ganesh",
     name: "Ganesh",
+    price: "40000",
     deity: "Ganesh",
     finish: "Gold and brown",
     line: "Trunk curled, scarf flowing, wide lotus below.",

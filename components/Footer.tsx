@@ -1,9 +1,11 @@
 import { pages, site } from "@/lib/site";
+import Lotus from "./Lotus";
 import StoreMap from "./StoreMap";
 
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="footer__lotus" data-lotus aria-hidden="true"><span /><Lotus /><span /></div>
       <div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="footer__logo" src="/logo/full.webp" width={802} height={630} alt={site.name} loading="lazy" />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Collection() {
   return (
     <section className="wrap page" aria-labelledby="collection-title">
-      <h1 id="collection-title" className="title">The collection</h1>
+      <h1 id="collection-title" className="title intro">The collection</h1>
       <CollectionGrid />
       <StatueDialog />
     </section>
