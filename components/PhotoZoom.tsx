@@ -20,6 +20,7 @@ export default function PhotoZoom({ photos, name }: { photos: Picture[]; name: s
                 setShown(p);
                 setLarge(false);
                 dialog.current?.showModal();
+                dialog.current?.focus({ preventScroll: true });
               }}
             >
               <StatuePicture picture={p} alt={`${name}, photo ${i + 1} of ${photos.length}`} sizes="(min-width: 640px) 32rem, 92vw" />
@@ -28,7 +29,7 @@ export default function PhotoZoom({ photos, name }: { photos: Picture[]; name: s
           </li>
         ))}
       </ul>
-      <dialog ref={dialog} className="zoom" aria-label={`Photo of ${name}`} data-lenis-prevent onClose={() => setShown(null)}>
+      <dialog ref={dialog} className="zoom" tabIndex={-1} aria-label={`Photo of ${name}`} data-lenis-prevent onClose={() => setShown(null)}>
         <div className="zoom__bar">
           <button type="button" onClick={() => setLarge(!large)} aria-pressed={large}>{large ? "Fit to screen" : "Full size"}</button>
           <button type="button" onClick={() => dialog.current?.close()}>Close</button>

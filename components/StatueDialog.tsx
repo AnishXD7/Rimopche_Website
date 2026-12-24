@@ -20,7 +20,10 @@ export default function StatueDialog() {
 
   useEffect(() => {
     const d = dialog.current!;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      d.focus({ preventScroll: true }); // Not the Close button, which would light up on phones.
+    }
     if (!open && d.open) d.close();
     if (open) d.scrollTop = 0;
   }, [open]);
@@ -41,6 +44,7 @@ export default function StatueDialog() {
     <dialog
       ref={dialog}
       className="sheet"
+      tabIndex={-1}
       aria-labelledby="sheet-title"
       data-lenis-prevent
       onClose={(e) => e.target === e.currentTarget && closeStatue()}

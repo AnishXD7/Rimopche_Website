@@ -37,6 +37,7 @@ export default function StatueGrid({ statues, className = "" }: { statues: Statu
         const cards = gsap.utils
           .toArray<HTMLElement>(".card", root.current)
           .filter((card) => filtered || card.getBoundingClientRect().top > window.innerHeight);
+        if (!cards.length) return;
         let alive = true;
         const lights = (group: Element[]) => group.map((card) => card.querySelector(".card__stage"));
         const words = (group: Element[]) => group.flatMap((card) => [...card.querySelectorAll(".card__name, .card__meta, .card__price, .card__chat")]);
