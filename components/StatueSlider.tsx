@@ -79,6 +79,13 @@ export default function StatueSlider({ statues }: { statues: Statue[] }) {
       size.observe(view);
       const seen = new IntersectionObserver(([e]) => rest("off screen", !e.isIntersecting));
       seen.observe(view);
+      // The photos wait outside the screen, where a browser would load them too late. They load as the row comes near.
+      const near = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        track.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      }, { rootMargin: "100%" });
+      near.observe(view);
 
       const tick = (_: number, ms: number) => {
         if (row.run < 0.01 || glide?.isActive() || document.querySelector("dialog[open]")) return;
@@ -193,6 +200,7 @@ export default function StatueSlider({ statues }: { statues: Statue[] }) {
         gsap.killTweensOf(row);
         size.disconnect();
         seen.disconnect();
+        near.disconnect();
         view.removeEventListener("pointerdown", down);
         view.removeEventListener("pointermove", pull);
         view.removeEventListener("pointerup", up);

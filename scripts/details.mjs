@@ -14,11 +14,11 @@ const CROPS = {
 await mkdir("public/details", { recursive: true });
 const out = {};
 for (const [name, box] of Object.entries(CROPS)) {
-  const widths = [...[640].filter((w) => w < box.width), box.width];
+  const widths = [...[400, 720].filter((w) => w < box.width), box.width];
   for (const w of widths) {
     const img = sharp(PHOTO).extract(box).resize(w);
-    await img.clone().webp({ quality: 90 }).toFile(`public/details/${name}-${w}.webp`);
-    await img.clone().avif({ quality: 75, effort: 4 }).toFile(`public/details/${name}-${w}.avif`);
+    await img.clone().webp({ quality: 82 }).toFile(`public/details/${name}-${w}.webp`);
+    await img.clone().avif({ quality: 62, effort: 4 }).toFile(`public/details/${name}-${w}.avif`);
   }
   out[name] = { base: `/details/${name}`, width: box.width, height: box.height, widths };
 }

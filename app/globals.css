@@ -437,6 +437,7 @@ button {
 /* ---- Hero video ---- */
 .hero {
   position: relative;
+  z-index: 1;
   display: grid;
   align-content: start;
   padding-top: var(--header);
@@ -514,6 +515,14 @@ button {
   }
   .hero__text h1 {
     font-size: clamp(1.75rem, 0.9rem + 2.45vw, 3.75rem);
+  }
+}
+
+/* Tablets held upright: the film is narrower than the screen, so its sides fade out too. */
+@media (min-width: 500px) and (orientation: portrait) {
+  .hero__film {
+    mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
   }
 }
 
@@ -837,8 +846,8 @@ html:has(dialog[open]) {
   padding-block: 1.5rem 2rem;
 }
 
-.product .sheet__stage {
-  top: calc(var(--header) + 1rem);
+.product {
+  --stage-top: calc(var(--header) + 1rem); /* Used only where the statue stays beside the text. */
 }
 
 /* The 3D statue, on top of its photo. */
@@ -895,7 +904,7 @@ html:has(dialog[open]) {
   }
   .sheet__stage {
     position: sticky;
-    top: 13svh;
+    top: var(--stage-top, 13svh);
     display: grid;
     align-content: end;
     align-self: start;
@@ -1666,7 +1675,7 @@ html:has(dialog[open]) {
     transition-delay: 0s;
   }
   /* Its light goes out completely before the page shows again, so two statues never mix. */
-  .sheet__inner {
+  .sheet .sheet__inner {
     opacity: 0;
     transition: opacity 0.2s;
   }
@@ -1821,6 +1830,8 @@ html:has(dialog[open]) {
 .walk {
   position: relative;
   isolation: isolate;
+  /* The first statue follows the opening at once. The room kept for the menu bar slides up behind it. */
+  margin-top: calc(-1 * var(--header) - 0.5rem);
 }
 
 .walk__back {
@@ -1834,6 +1845,12 @@ html:has(dialog[open]) {
   top: 0;
   height: 100svh;
   background: radial-gradient(75% 80% at 50% 55%, rgb(58 14 20 / 0.95) 0%, rgb(58 14 20 / 0.5) 50%, transparent 100%);
+}
+
+.walk__dust {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* The glow fades in and out at the two ends, without a hard edge. */

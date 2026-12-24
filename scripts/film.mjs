@@ -11,9 +11,9 @@ const OUT = "public/hero";
 /** The still picture, in seconds. Keep the same number as OPEN in components/HeroVideo.tsx. */
 const STILL = 3.6;
 const SETS = {
-  desktop: { rate: 1950, filter: "scale=1920:-2:flags=lanczos" },
+  desktop: { rate: 1450, filter: "scale=1920:-2:flags=lanczos" },
   // Cut around the statues, so they stay large on a small screen.
-  phone: { rate: 1250, filter: "crop=2534:2160:1229:0,scale=960:818:flags=lanczos" },
+  phone: { rate: 900, filter: "crop=2534:2160:1229:0,scale=960:818:flags=lanczos" },
 };
 
 const run = promisify(execFile);
@@ -25,7 +25,7 @@ await Promise.all(Object.entries(SETS).map(async ([name, { rate, filter }]) => {
   const file = `${OUT}/${name}.mp4`;
   await run(ffmpeg, [
     "-v", "error", "-y", "-i", SOURCE, "-an", "-vf", filter,
-    "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", `${rate}k`, "-bufsize", `${rate * 2}k`,
+    "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", `${rate}k`, "-bufsize", `${rate * 2}k`,
     "-aq-mode", "3", "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", file,
   ], { maxBuffer: 1e8 });
   const still = await frame(STILL, filter);

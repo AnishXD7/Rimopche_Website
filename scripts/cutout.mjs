@@ -36,7 +36,7 @@ const STATUES = {
 
 const CACHE = ".cache/cutout"; // slow results are kept here; delete a file to remake it
 const OUT = "public/statues";
-const WIDTHS = [640, 1080, 1600];
+const WIDTHS = [320, 480, 720, 1080];
 
 const exists = (p) => access(p).then(() => true, () => false);
 const smooth = (a, b, x) => {
@@ -202,11 +202,11 @@ async function make(slug, { photo, gaps, red, keep, drop }) {
   box.height = Math.min(H, y1 + pad + 1) - box.top;
 
   const cut = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extract(box).png().toBuffer();
-  const widths = [...WIDTHS.filter((w) => w < box.width), box.width];
+  const widths = [...WIDTHS.filter((w) => w < box.width * 0.9), box.width];
   await Promise.all(
     widths.flatMap((w) => [
-      sharp(cut).resize(w).sharpen({ sigma: 0.7, m1: 0.5, m2: 1.2 }).webp({ quality: 93, alphaQuality: 100, effort: 5 }).toFile(`${OUT}/${slug}-${w}.webp`),
-      sharp(cut).resize(w).sharpen({ sigma: 0.7, m1: 0.5, m2: 1.2 }).avif({ quality: 80, effort: 4 }).toFile(`${OUT}/${slug}-${w}.avif`),
+      sharp(cut).resize(w).webp({ quality: 84, alphaQuality: 95, effort: 5 }).toFile(`${OUT}/${slug}-${w}.webp`),
+      sharp(cut).resize(w).avif({ quality: 63, effort: 5 }).toFile(`${OUT}/${slug}-${w}.avif`),
     ]),
   );
 

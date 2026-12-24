@@ -11,13 +11,13 @@ import Lotus from "./Lotus";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-/** The still picture shows this moment of the film, in seconds. Same number as STILL in scripts/turn.mjs. */
+/** The still picture shows this moment of the film, in seconds. Same number as STILL in scripts/film.mjs. */
 const OPEN = 3.6;
 /** How fast the statues turn and change over. 1 is the speed of the film itself. */
 const SPEED = 1.6;
 /** How fast the opening plays after the lotus. 1 is the normal speed. */
 const OPENING = 1.35;
-const LOADER = { min: 1.5, max: 5 };
+const LOADER = { min: 1, max: 2.5 };
 
 export default function HeroVideo() {
   const root = useRef<HTMLElement>(null);
@@ -147,7 +147,7 @@ export default function HeroVideo() {
           <source media={WIDE} type="image/avif" srcSet={poster("desktop", "avif")} />
           <source media={WIDE} srcSet={poster("desktop", "webp")} />
           <source type="image/avif" srcSet={poster("phone", "avif")} />
-          <img src={poster("phone", "webp")} alt="Gold and brown Tara statue seated on a lotus base, lit against a dark red background" fetchPriority="high" />
+          <img src={poster("phone", "webp")} alt="Gold and brown Namgyalma statue with three faces and eight arms, lit against a dark red background" fetchPriority="high" />
         </picture>
         <video
           ref={video}

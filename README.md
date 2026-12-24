@@ -40,9 +40,9 @@ availability: "In stock", // In stock, Made to order or Sold
 2. In `scripts/film.mjs`, change the file name after `SOURCE`. For `STILL`, choose a moment in seconds when a statue is fully lit, and write the same number after `OPEN` in `components/HeroVideo.tsx`.
 3. Type `npm run film` (about 2 minutes), then `npm run build`
 
-The film starts by itself and loops without stopping.
-
 The film is cropped for phones by the `phone` line in `scripts/film.mjs`.
+
+The earlier film, with Tara, Buddha and Guru Rinpoche turning, can be made again with `npm run turn`. **It replaces the film that is used now.**
 
 ## Change the logo
 

@@ -36,7 +36,7 @@ export default function Header() {
     <header ref={bar} className="header">
       <a href="/" className="header__brand" aria-label={`${site.name}, home page`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="header__emblem" src="/logo/emblem.webp" width={242} height={300} alt="" />
+        <img className="header__emblem" src="/logo/emblem.webp" width={145} height={180} alt="" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="header__name" src="/logo/name.webp" width={820} height={150} alt="" />
       </a>

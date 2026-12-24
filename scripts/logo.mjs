@@ -8,7 +8,7 @@ const GOLD = [217, 165, 68];
 // Parts of the original, in pixels: left, top, width, height.
 const PARTS = {
   // "bold" thickens the fine lines, so the drawing stays clear at header size.
-  emblem: { box: [587, 170, 363, 450], height: 300, bold: 1.6 },
+  emblem: { box: [587, 170, 363, 450], height: 180, bold: 1.6 },
   name: { box: [360, 645, 820, 150], height: 150 },
   full: { box: [370, 170, 802, 630], height: 630 },
 };

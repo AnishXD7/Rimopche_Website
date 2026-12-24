@@ -23,7 +23,7 @@ const PHOTOS = {
   "jambhala-gold": [W + "16.08 PM.jpeg"],
   chenrezig: [W + "16.10 PM.jpeg"],
 };
-const WIDTHS = [640, 1080, 1600];
+const WIDTHS = [480, 800, 1200];
 const OUT = "public/photos";
 
 await mkdir(OUT, { recursive: true });
@@ -32,11 +32,11 @@ for (const [slug, files] of Object.entries(PHOTOS)) {
   manifest[slug] = await Promise.all(
     files.map(async (file, n) => {
       const { width, height } = await sharp(file).metadata();
-      const widths = [...WIDTHS.filter((w) => w < width), width];
+      const widths = [...WIDTHS.filter((w) => w < width * 0.9), width];
       const base = `/photos/${slug}-${n + 1}`;
       await Promise.all(widths.flatMap((w) => [
-        sharp(file).resize(w).webp({ quality: 88 }).toFile(`public${base}-${w}.webp`),
-        sharp(file).resize(w).avif({ quality: 70, effort: 3 }).toFile(`public${base}-${w}.avif`),
+        sharp(file).resize(w).webp({ quality: 80 }).toFile(`public${base}-${w}.webp`),
+        sharp(file).resize(w).avif({ quality: 58, effort: 4 }).toFile(`public${base}-${w}.avif`),
       ]));
       return { base, width, height, widths };
     }),

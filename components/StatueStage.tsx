@@ -52,9 +52,9 @@ export default function StatueStage({ statue, open }: { statue: Statue; open: bo
 
       gsap
         .timeline({ onUpdate: draw, defaults: { duration: 1.6, ease: "sine.inOut" } })
-        .to(item, { level: 1 }, 0.35)
-        .to(s, { progress: 1, duration: 2.4 }, 0.35)
-        .to(item, { sweep: 1, duration: 2.4 }, 1.2);
+        .to(item, { level: 1, duration: 0.6 }, 0.05)
+        .to(s, { progress: 1, duration: 2.4 }, 0.05)
+        .to(item, { sweep: 1, duration: 2.4 }, 0.6);
 
       const toX = gsap.quickTo(s, "x", { duration: 1, ease: "power3.out" });
       const toY = gsap.quickTo(s, "y", { duration: 1, ease: "power3.out" });

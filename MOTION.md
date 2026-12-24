@@ -5,7 +5,7 @@ When the visitor's device asks for reduced motion, the hero video, the sliding r
 | Animation | File | Settings |
 |---|---|---|
 | Hero video | `components/HeroVideo.tsx`, `scripts/film.mjs` | starts by itself and loops without stopping. `SPEED` 1.6 sets how fast the statues turn and change over (about 13 s a loop), no sound, stops when off screen |
-| Lotus loader | `components/HeroVideo.tsx` | 1.5 to 5 s, once per visit, fills as the video loads, while the shop name is uncovered in gold |
+| Lotus loader | `components/HeroVideo.tsx` | 1 to 2.5 s, once per visit, fills as the video loads, while the shop name is uncovered in gold |
 | Hero opening | `components/HeroVideo.tsx` | one GSAP timeline with labels: curtain 0 s, headline 0.25 s, statue light 0.7 s, button 1.1 s; all played 1.35 times faster (`OPENING`) |
 | Headline lines | `components/HeroVideo.tsx` | 1 s, `power3.out`, 0.12 s apart |
 | Smooth scrolling | `components/SmoothScroll.tsx` | Lenis, driven by the GSAP ticker. `lerp` 0.16 (higher stops sooner), `wheelMultiplier` 1.25 (higher travels further) |
@@ -33,12 +33,12 @@ When the visitor's device asks for reduced motion, the hero video, the sliding r
 | Card words | `app/globals.css`, `.card__name` | name, finish and price rise 3 px, 0.07 s apart; a gold line is drawn under the name in 0.7 s |
 | Close-ups and product photos | `app/globals.css`, `.study__picture`, `.photos` | pop up to 1.1 in 0.5 s (1.05 on narrow screens) with a soft shadow |
 | Photo viewer | `app/globals.css`, `.zoom` | fades in 0.4 s, photo settles in 1 s |
-| Product view | `components/StatueStage.tsx`, `components/ShrineCanvas.tsx` | 3D relief: dark to light in 1.6 s, one band of light across the gold in 2.4 s, turns slightly with the mouse |
+| Product view | `components/StatueStage.tsx`, `components/ShrineCanvas.tsx` | 3D relief: dark to light in 0.6 s, one band of light across the gold in 2.4 s, turns slightly with the mouse |
 | Product view words | `components/StatueDialog.tsx` | rise one after another, 0.1 s apart |
 | Product view closing | `app/globals.css`, `.sheet` | the statue goes dark in 0.2 s before the page shows again |
 | Gold buttons | `app/globals.css` | one band of light in 1 s, a second thin frame and a glow |
 | Featured statues | `components/ShrineWalk.tsx`, `.walk__stand` in `app/globals.css` | a short dark moment, then scrolling lights the statue while it rises 90 px. It stays in place for 50svh of scrolling, in which name, line and link rise 70 px one after another within 10% of a screen. All tied to the scroll, scrub 0.15 (words 0.1). With device animations off: same order, light only, no waiting |
-| Gold dust behind them | `components/DustCanvas.tsx` | 280 pale gold specks on desktop, 90 on phones. Size `0.026`, colour and brightness in `dustVertex` and `dustFragment` |
+| Gold dust behind them | `components/DustCanvas.tsx` | 280 pale gold specks on desktop, 90 on phones, drawn on a plain canvas so nothing extra is downloaded |
 | Close-ups | `components/DetailStudy.tsx` | opens from the middle and rises 110 px in 0.6 s |
 
 Pinned on the home page: each featured statue for half a screen, with CSS `position: sticky`.

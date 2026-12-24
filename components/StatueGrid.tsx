@@ -76,7 +76,7 @@ export default function StatueGrid({ statues, className = "" }: { statues: Statu
 
   return (
     <div ref={root} className={`grid ${className}`}>
-      {statues.map((s) => <StatueCard key={s.slug} statue={s} />)}
+      {statues.map((s, i) => <StatueCard key={s.slug} statue={s} priority={i < 4} />)}
     </div>
   );
 }

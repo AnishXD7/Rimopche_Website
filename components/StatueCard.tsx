@@ -2,15 +2,15 @@ import { interestLink, priceOf, type Statue } from "@/content/statues";
 import StatueLink from "./StatueLink";
 import StatuePicture from "./StatuePicture";
 
-export default function StatueCard({ statue }: { statue: Statue }) {
+export default function StatueCard({ statue, priority }: { statue: Statue; priority?: boolean }) {
   return (
     <article className="card" id={`statue-${statue.slug}`}>
       <StatueLink statue={statue} className="card__link">
       <span className="card__stage">
         <span className="card__lamp" />
         <span className="card__figure">
-          <StatuePicture picture={statue.image} alt="" sizes="(min-width: 1000px) 27vw, (min-width: 640px) 37vw, 44vw" />
-          <span className="card__shine" style={{ "--shape": `url(${statue.image.base}-640.avif)` } as React.CSSProperties} />
+          <StatuePicture picture={statue.image} alt="" sizes="(min-width: 1000px) 20vw, (min-width: 640px) 26vw, 36vw" priority={priority} />
+          <span className="card__shine" style={{ "--shape": `url(${statue.image.base}-320.avif)` } as React.CSSProperties} />
         </span>
       </span>
       <span className="card__name">{statue.name}</span>

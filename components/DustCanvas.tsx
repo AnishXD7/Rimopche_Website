@@ -1,38 +1,14 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import * as THREE from "three";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { MOTION_OK, WIDE } from "@/lib/media";
 
-const FOV = 20;
-/** From this distance the canvas shows exactly 1 unit from top to bottom. */
-const D = 0.5 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+gsap.registerPlugin(useGSAP);
 
-const dustVertex = /* glsl */ `
-  uniform float uTime;
-  uniform float uSize;
-  attribute float aSeed;
-  varying float vAlpha;
-  void main() {
-    vec3 p = position;
-    p.x += sin(uTime * 0.11 + aSeed * 40.0) * 0.05;
-    p.y += mod(uTime * 0.008 * (0.5 + aSeed) + aSeed * 7.0, 1.7) - 0.85;
-    vec4 view = modelViewMatrix * vec4(p, 1.0);
-    float far = -view.z;
-    vAlpha = smoothstep(0.35, 1.2, far) * (1.0 - smoothstep(4.0, 9.0, far)) * (0.55 + 0.45 * aSeed)
-           * (0.8 + 0.2 * sin(uTime * 0.6 + aSeed * 50.0));
-    gl_PointSize = min(uSize * (0.5 + aSeed) / far, uSize * 1.6);
-    gl_Position = projectionMatrix * view;
-  }
-`;
-const dustFragment = /* glsl */ `
-  varying float vAlpha;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    float a = smoothstep(0.5, 0.12, d) * vAlpha;
-    gl_FragColor = vec4(vec3(1.0, 0.88, 0.66) * a, a);
-  }
-`;
+/** Distance at which 1 unit fills the height of the canvas. */
+const D = 2.84;
 
 /** Same numbers every time, so the dust does not jump between visits. */
 function random(seed: number) {
@@ -42,51 +18,76 @@ function random(seed: number) {
     return a / 4294967296;
   };
 }
+const smooth = (a: number, b: number, v: number) => {
+  const t = gsap.utils.clamp(0, 1, (v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
-function Dust({ count, depth }: { count: number; depth: number }) {
-  const material = useRef<THREE.ShaderMaterial>(null);
-  const gl = useThree((s) => s.gl);
-  const size = useThree((s) => s.size);
-  const [positions, seeds] = useMemo(() => {
-    const r = random(7);
-    const p = new Float32Array(count * 3);
-    const s = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      p.set([(r() - 0.5) * 4, 0, D * 1.2 - r() * depth], i * 3);
-      s[i] = r();
-    }
-    return [p, s];
-  }, [count, depth]);
-  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uSize: { value: 1 } }), []);
-  useFrame((_, delta) => {
-    const u = material.current!.uniforms;
-    u.uTime.value += Math.min(delta, 0.1);
-    u.uSize.value = size.height * gl.getPixelRatio() * 0.026;
-  });
-  return (
-    <points frustumCulled={false}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-        <bufferAttribute attach="attributes-aSeed" args={[seeds, 1]} />
-      </bufferGeometry>
-      <shaderMaterial ref={material} uniforms={uniforms} vertexShader={dustVertex} fragmentShader={dustFragment} transparent premultipliedAlpha depthTest={false} depthWrite={false} />
-    </points>
-  );
+/** One soft gold speck, drawn once and then copied. */
+function speck() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 32;
+  const g = c.getContext("2d")!;
+  const glow = g.createRadialGradient(16, 16, 3, 16, 16, 16);
+  glow.addColorStop(0, "rgb(255 224 168)");
+  glow.addColorStop(0.5, "rgb(255 224 168 / 0.5)");
+  glow.addColorStop(1, "rgb(255 224 168 / 0)");
+  g.fillStyle = glow;
+  g.fillRect(0, 0, 32, 32);
+  return c;
 }
 
-/** Fine gold dust floating behind the featured statues on the home page. */
-export default function DustCanvas({ phone, awake }: { phone: boolean; awake: boolean }) {
-  return (
-    <Canvas
-      flat
-      linear
-      frameloop={awake ? "always" : "never"}
-      dpr={[1, phone ? 1.75 : 2]}
-      camera={{ fov: FOV, position: [0, 0, D], near: 0.05, far: 40 }}
-      gl={{ alpha: true, antialias: false }}
-      style={{ pointerEvents: "none" }}
-    >
-      <Dust count={phone ? 90 : 280} depth={D * 4} />
-    </Canvas>
-  );
+/** Fine gold dust floating behind the featured statues on the home page. A plain canvas, so no 3D code has to load. */
+export default function DustCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      const canvas = ref.current!;
+      const pen = canvas.getContext("2d");
+      if (!pen) return;
+      const dot = speck();
+      const next = random(7);
+      const specks = Array.from({ length: window.matchMedia(WIDE).matches ? 280 : 90 }, () => {
+        const x = (next() - 0.5) * 4;
+        return { x, far: next() * 4 * D - 0.2 * D, seed: next() };
+      }).filter((s) => s.far > 0.35 && s.far < 9);
+      let seen = false;
+      let time = 0;
+
+      const size = new ResizeObserver(() => {
+        const sharpness = Math.min(1.5, window.devicePixelRatio);
+        canvas.width = canvas.clientWidth * sharpness;
+        canvas.height = canvas.clientHeight * sharpness;
+      });
+      size.observe(canvas);
+      const watch = new IntersectionObserver(([e]) => void (seen = e.isIntersecting));
+      watch.observe(canvas);
+
+      const tick = (_: number, ms: number) => {
+        // Rests off screen, and while a statue is open over it.
+        if (!seen || document.querySelector("dialog[open]")) return;
+        time += Math.min(ms, 100) / 1000;
+        const { width: w, height: h } = canvas;
+        pen.clearRect(0, 0, w, h);
+        for (const { x, far, seed } of specks) {
+          const zoom = (h * D) / far;
+          const left = w / 2 + (x + Math.sin(time * 0.11 + seed * 40) * 0.05) * zoom;
+          const top = h / 2 - (((time * 0.008 * (0.5 + seed) + seed * 7) % 1.7) - 0.85) * zoom;
+          const wide = Math.min((h * 0.026 * (0.5 + seed)) / far, h * 0.0416);
+          if (left < -wide || left > w + wide || top < -wide || top > h + wide) continue;
+          pen.globalAlpha = smooth(0.35, 1.2, far) * (1 - smooth(4, 9, far)) * (0.55 + 0.45 * seed) * (0.8 + 0.2 * Math.sin(time * 0.6 + seed * 50));
+          pen.drawImage(dot, left - wide / 2, top - wide / 2, wide, wide);
+        }
+      };
+      gsap.ticker.add(tick);
+      return () => {
+        gsap.ticker.remove(tick);
+        size.disconnect();
+        watch.disconnect();
+        pen.clearRect(0, 0, canvas.width, canvas.height);
+      };
+    });
+  });
+  return <canvas ref={ref} className="walk__dust" />;
 }
