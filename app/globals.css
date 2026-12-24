@@ -1780,9 +1780,46 @@ html:has(dialog[open]) {
   }
 }
 
+/* ---- Gold line along the top: how far down the page the visitor is. Moved by components/Reveal.tsx. ---- */
+.progress {
+  position: fixed;
+  z-index: 55;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-bronze, #9a6a35), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---- One band of light crosses the statue as its card arrives ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-lit] .card__shine {
+    display: block;
+    mask: var(--shape) 50% 100% / contain no-repeat;
+    opacity: 1;
+  }
+  .card[data-lit]:not(:hover) .card__shine::before {
+    opacity: 0;
+  }
+  .card[data-lit] .card__shine::after {
+    background: linear-gradient(105deg, transparent 32%, rgb(255 226 165 / 0.6) 50%, transparent 68%);
+    animation: sweep 1s cubic-bezier(0.37, 0, 0.63, 1) both;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 /* ---- Shrine walk ---- */
 .walk {
-  height: calc((var(--count-phone) * 75 + 100) * 1svh);
+  height: calc((var(--count-phone) * 62 + 100) * 1svh);
 }
 
 .walk__stage {
@@ -1865,7 +1902,7 @@ html:has(dialog[open]) {
 
 @media (min-width: 640px) and (orientation: landscape) {
   .walk {
-    height: calc((var(--count) * 85 + 100) * 1svh);
+    height: calc((var(--count) * 68 + 100) * 1svh);
   }
   .walk__item:nth-of-type(n + 4) {
     display: block;

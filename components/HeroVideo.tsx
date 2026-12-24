@@ -78,7 +78,7 @@ export default function HeroVideo() {
         // The hero light goes down before the first statue of the walk is lit. The words leave a little faster.
         const leave = { trigger: root.current, start: "top top", end: "bottom 15%", scrub: true };
         gsap.to(root.current, { opacity: 0, ease: "sine.in", scrollTrigger: leave });
-        gsap.to(".hero__text", { y: -70, ease: "none", scrollTrigger: leave });
+        gsap.to(".hero__text", { y: -160, ease: "none", scrollTrigger: leave });
         if (!("loader" in html.dataset)) return;
         const v = video.current!;
         let alive = true;

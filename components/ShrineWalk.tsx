@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { Statue } from "@/content/statues";
-import { MOTION_OK, useMedia, useWebgl, WIDE } from "@/lib/media";
+import { CALM, MOTION_OK, useMedia, useWebgl, WIDE } from "@/lib/media";
 import { useOpenStatue } from "@/lib/open-statue";
 import { lightAt, type ShrineState } from "@/lib/shrine";
 import StatueLink from "./StatueLink";
@@ -45,8 +45,19 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
 
   useGSAP(
     () => {
-      if (!motion || !gl) return;
       const el = root.current!;
+      if (!motion || !gl) {
+        // One statue after another, without pinning. Each is lit as it is reached.
+        if (!motion && !window.matchMedia(CALM).matches) return; // Not checked yet.
+        gsap.utils.toArray<HTMLElement>(".walk__item", el).forEach((item) => {
+          if (!item.offsetHeight || item.getBoundingClientRect().top < window.innerHeight) return;
+          gsap
+            .timeline({ scrollTrigger: { trigger: item, start: "top 65%", once: true }, defaults: { opacity: 0, ease: "sine.inOut" } })
+            .from(item.querySelector(".statue__figure"), { duration: 1 })
+            .from(item.querySelector(".statue__text")!.children, { duration: 0.6, stagger: 0.15 }, 0.35);
+        });
+        return;
+      }
       const s = state.current;
       const stage = el.querySelector<HTMLElement>(".walk__stage")!;
       const items = gsap.utils.toArray<HTMLElement>(".walk__item", el).slice(0, count);
@@ -76,7 +87,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
           gsap.set(texts[i], { autoAlpha: text });
           // Name, line and link rise one after another.
           Array.from(texts[i].children).forEach((child, k) =>
-            gsap.set(child, { y: Math.max(0, 1 - text * (1.6 - k * 0.3)) * 28 }),
+            gsap.set(child, { y: Math.max(0, 1 - text * (1.6 - k * 0.3)) * 64 }),
           );
         });
       };
@@ -90,7 +101,7 @@ export default function ShrineWalk({ statues }: { statues: Statue[] }) {
         progress: count,
         ease: "none",
         onUpdate: draw,
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3 },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.15 },
       });
 
       const toX = gsap.quickTo(s, "x", { duration: 1, ease: "power3.out" });

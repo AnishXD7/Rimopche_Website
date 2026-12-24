@@ -13,7 +13,7 @@ export default function SmoothScroll() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      const lenis = new Lenis({ autoRaf: false, anchors: true, stopInertiaOnNavigate: true });
+      const lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.25, autoRaf: false, anchors: true, stopInertiaOnNavigate: true });
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       // Opening a statue ends any glide still running, so the page stays put behind it.

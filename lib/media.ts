@@ -1,6 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+/** Device animations are off: things may still light up softly while scrolling, but nothing travels. */
+export const CALM = "(prefers-reduced-motion: reduce)";
 /** A real mouse, on a device that allows motion. Touch screens and high contrast keep the normal cursor. */
 export const HOVER_OK = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none)";
 /** Statue on the right with text on the left. Everything else uses the phone layout. */

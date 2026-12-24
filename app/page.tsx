@@ -44,7 +44,7 @@ export default function Home() {
       <section className="wrap more" data-tone aria-labelledby="more-title">
         <div className="more__head">
           <h2 id="more-title" className="title" data-lines>From the collection</h2>
-          <a className="link" href="/collection/">View all {statues.length} statues</a>
+          <a className="link" href="/collection/" data-up>View all {statues.length} statues</a>
         </div>
         <StatueSlider statues={statues} />
       </section>

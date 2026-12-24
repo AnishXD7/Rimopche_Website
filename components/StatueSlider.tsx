@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { Statue } from "@/content/statues";
-import { MOTION_OK } from "@/lib/media";
+import { CALM, MOTION_OK } from "@/lib/media";
 import StatueCard from "./StatueCard";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -176,11 +176,15 @@ export default function StatueSlider({ statues }: { statues: Statue[] }) {
       el.addEventListener("focusin", focus);
       el.addEventListener("focusout", blur);
 
-      // The first cards come out of the dark one after another.
+      // The first cards come in from the right, out of the dark, one after another.
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
+      mm.add({ full: MOTION_OK, calm: CALM }, (context) => {
         if (view.getBoundingClientRect().top < window.innerHeight) return;
-        gsap.from(items.slice(0, 6), { opacity: 0, duration: 0.9, ease: "sine.inOut", stagger: 0.08, clearProps: "opacity", scrollTrigger: { trigger: view, start: "top 85%", once: true } });
+        const first = items.slice(0, 6);
+        const enter = gsap.timeline({ scrollTrigger: { trigger: view, start: "top 85%", once: true } });
+        enter.from(first, { opacity: 0, duration: 0.6, ease: "sine.inOut", stagger: 0.09, clearProps: "opacity" });
+        // The row itself moves the list items, so the stage inside each card travels instead.
+        if (context.conditions!.full) enter.from(first.map((item) => item.querySelector(".card__stage")), { x: 180, duration: 0.9, ease: "power3.out", stagger: 0.09, clearProps: "transform" }, 0);
       });
 
       return () => {
