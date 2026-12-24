@@ -1,6 +1,6 @@
 // Prepares the shop logo for the dark website. The original in assets/logo is only read.
 // Run with: npm run logo
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const SOURCE = "assets/logo/Company-Logo.png";
@@ -29,3 +29,17 @@ for (const [part, { box, height, bold }] of Object.entries(PARTS)) {
   const out = await sharp(rgba, { raw: { width, height: h, channels: 4 } }).resize({ height }).webp({ lossless: true }).toFile(`public/logo/${part}.webp`);
   console.log(`${part}: ${out.width} x ${out.height}, ${Math.round(out.size / 1024)} KB`);
 }
+
+// Browser tab icon: only the figure, with a see-through background and no empty space around it.
+// The fine lines are thickened so they stay visible at this size.
+const ICON = { left: 550, top: 178, width: 436, height: 436 };
+const BROWN = [168, 112, 52]; // clear on both light and dark browser tabs
+
+const { data, info } = await sharp(SOURCE).removeAlpha().extract(ICON).greyscale().negate().raw().toBuffer({ resolveWithObject: true });
+const lines = Buffer.alloc(ICON.width * ICON.height);
+for (let i = 0; i < lines.length; i++) lines[i] = Math.max(0, Math.min(255, ((data[i * info.channels] - 18) / 95) * 255));
+const mask = await sharp(lines, { raw: { width: ICON.width, height: ICON.height, channels: 1 } }).blur(3).linear(2.6, 0).toColourspace("b-w").raw().toBuffer();
+const figure = Buffer.alloc(mask.length * 4);
+for (let i = 0; i < mask.length; i++) figure.set([...BROWN, mask[i]], i * 4);
+await sharp(figure, { raw: { width: ICON.width, height: ICON.height, channels: 4 } }).resize(32, 32).png().toFile("app/icon.png");
+console.log("icon.png: 32 x 32");

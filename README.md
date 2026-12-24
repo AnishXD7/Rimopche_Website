@@ -50,6 +50,7 @@ The film is cropped for phones by the `phone` line in `scripts/film.mjs`.
 3. Type `npm run logo`, then `npm run build`
 
 The script removes the pale background and turns the lines gold, so the logo is clear on the dark site.
+It also makes the small browser tab icon from the figure in the logo (the `ICON` numbers in the same file).
 
 ## Add a video for one statue
 
